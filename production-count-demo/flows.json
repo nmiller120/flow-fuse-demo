@@ -1,0 +1,285 @@
+[
+  {
+    "id": "production-demo",
+    "type": "tab",
+    "label": "Indianapolis",
+    "disabled": false,
+    "info": "Simulates production on four Indianapolis lines and publishes each count to Mosquitto."
+  },
+  {
+    "id": "tick",
+    "type": "inject",
+    "z": "production-demo",
+    "name": "Every 2 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "simulate"
+      ]
+    ]
+  },
+  {
+    "id": "simulate",
+    "type": "function",
+    "z": "production-demo",
+    "name": "Simulate Line 1 count",
+    "func": "const delta = 1 + Math.floor(Math.random() * 3);\nconst total = (context.get(\"total\") || 0) + delta;\ncontext.set(\"total\", total);\n\nmsg.payload = {\n    line: \"line-1\",\n    delta,\n    total,\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 120,
+    "wires": [
+      [
+        "publish",
+        "debug"
+      ]
+    ]
+  },
+  {
+    "id": "publish",
+    "type": "mqtt out",
+    "z": "production-demo",
+    "name": "Publish Line 1 count",
+    "topic": "factory/indianapolis/line-1/production/count",
+    "qos": "1",
+    "retain": "true",
+    "broker": "demo-broker",
+    "x": 680,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "debug",
+    "type": "debug",
+    "z": "production-demo",
+    "name": "Line 1 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "tick-2",
+    "type": "inject",
+    "z": "production-demo",
+    "name": "Every 3 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 260,
+    "wires": [
+      [
+        "simulate-2"
+      ]
+    ]
+  },
+  {
+    "id": "simulate-2",
+    "type": "function",
+    "z": "production-demo",
+    "name": "Simulate Line 2 count",
+    "func": "const delta = 1 + Math.floor(Math.random() * 3);\nconst total = (context.get(\"total\") || 0) + delta;\ncontext.set(\"total\", total);\n\nmsg.payload = {\n    line: \"line-2\",\n    delta,\n    total,\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 260,
+    "wires": [
+      [
+        "publish-2",
+        "debug-2"
+      ]
+    ]
+  },
+  {
+    "id": "publish-2",
+    "type": "mqtt out",
+    "z": "production-demo",
+    "name": "Publish Line 2 count",
+    "topic": "factory/indianapolis/line-2/production/count",
+    "qos": "1",
+    "retain": "true",
+    "broker": "demo-broker",
+    "x": 680,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "debug-2",
+    "type": "debug",
+    "z": "production-demo",
+    "name": "Line 2 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "tick-3",
+    "type": "inject",
+    "z": "production-demo",
+    "name": "Every 4 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "4",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "simulate-3"
+      ]
+    ]
+  },
+  {
+    "id": "simulate-3",
+    "type": "function",
+    "z": "production-demo",
+    "name": "Simulate Line 3 count",
+    "func": "const delta = 1 + Math.floor(Math.random() * 3);\nconst total = (context.get(\"total\") || 0) + delta;\ncontext.set(\"total\", total);\n\nmsg.payload = {\n    line: \"line-3\",\n    delta,\n    total,\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 400,
+    "wires": [
+      [
+        "publish-3",
+        "debug-3"
+      ]
+    ]
+  },
+  {
+    "id": "publish-3",
+    "type": "mqtt out",
+    "z": "production-demo",
+    "name": "Publish Line 3 count",
+    "topic": "factory/indianapolis/line-3/production/count",
+    "qos": "1",
+    "retain": "true",
+    "broker": "demo-broker",
+    "x": 680,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "debug-3",
+    "type": "debug",
+    "z": "production-demo",
+    "name": "Line 3 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "tick-4",
+    "type": "inject",
+    "z": "production-demo",
+    "name": "Every 5 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "simulate-4"
+      ]
+    ]
+  },
+  {
+    "id": "simulate-4",
+    "type": "function",
+    "z": "production-demo",
+    "name": "Simulate Line 4 count",
+    "func": "const delta = 1 + Math.floor(Math.random() * 3);\nconst total = (context.get(\"total\") || 0) + delta;\ncontext.set(\"total\", total);\n\nmsg.payload = {\n    line: \"line-4\",\n    delta,\n    total,\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 540,
+    "wires": [
+      [
+        "publish-4",
+        "debug-4"
+      ]
+    ]
+  },
+  {
+    "id": "publish-4",
+    "type": "mqtt out",
+    "z": "production-demo",
+    "name": "Publish Line 4 count",
+    "topic": "factory/indianapolis/line-4/production/count",
+    "qos": "1",
+    "retain": "true",
+    "broker": "demo-broker",
+    "x": 680,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "debug-4",
+    "type": "debug",
+    "z": "production-demo",
+    "name": "Line 4 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "demo-broker",
+    "type": "mqtt-broker",
+    "name": "Compose Mosquitto",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "indianapolis-production-publisher",
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  }
+]

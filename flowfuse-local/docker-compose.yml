@@ -1,0 +1,632 @@
+name: flowfuse
+
+configs:
+  flowfuse:
+    content: |
+      port: 3000
+      host: 0.0.0.0
+      domain: ${DOMAIN:?error}
+      base_url: http://forge.localhost:3080
+      api_url: http://forge:3000
+      create_admin: ${CREATE_ADMIN:-false}
+      db:
+        logging: false
+        type: postgres
+        host: ${DB_HOST:-postgres}
+        user: ${DB_USER:-forge}
+        password: ${DB_PASSWORD:-secret}
+      email:
+        enabled: ${EMAIL_ENABLED:-false}
+        from: '"FlowFuse" <flowfuse@${APPLICATION_DOMAIN:-forge.${DOMAIN}}>'
+        smtp:
+          host: ${EMAIL_HOST}
+          port: ${EMAIL_PORT:-587}
+          secure: ${EMAIL_SECURE:-false}
+          auth:
+            user: ${EMAIL_USER}
+            pass: ${EMAIL_PASSWORD}
+      driver:
+        type: localfs
+        options:
+          workingDir: /opt/persistent-storage
+      broker:
+        url: mqtt://broker:1883
+        public_url: ws://mqtt.localhost:3080
+        teamBroker:
+          enabled: true
+          # Admin API credentials for the local EMQX (bootstrapped in the emqx-api
+          # config below). Required for the Expert chat bridge to provision itself.
+          api:
+            url: http://broker:18083/api/v5
+            key: ${BROKER_API_KEY:-flowfuse}
+            secret: ${BROKER_API_SECRET:-verySecret}
+      fileStore:
+        enable: true
+        url: http://file-server:3001
+      npmRegistry:
+        enabled: false
+        url: http${TLS_ENABLED:+s}://npm.${DOMAIN}
+        admin:
+          username: admin
+          password: ${NPM_PASSWORD:-secret}
+      ai:
+        enabled: false
+      assistant:
+        enabled: false
+        service:
+          url: ${ASSISTANT_URL:-https://expert.flowfuse.com/v1/openai}
+          token: ${ASSISTANT_TOKEN:-FlowFuseAssistantToken}
+      expert:
+        enabled: false
+        service:
+          url: ${EXPERT_URL:-https://expert.flowfuse.com/v4/expert}
+          token: ${EXPERT_TOKEN:-FlowFuseExpertToken}
+        centralBroker:
+          server: ${EXPERT_BROKER_SERVER:-expert-broker.flowfuse.com}:${EXPERT_BROKER_PORT:-8883}
+          ssl: true
+        insights:
+          enabled: true
+  flowfuse_storage:
+    content: |
+      port: 3001
+      host: 0.0.0.0
+      base_url: http://forge:3000
+      driver:
+        type: localfs
+        quota: 104857600
+        options:
+          root: var/root
+      context:
+        type: sequelize
+        quota: 1048576
+        options:
+          type: postgres
+          host: ${DB_HOST:-postgres}
+          database: ff-context
+          username: ${DB_USER:-forge}
+          password: ${DB_PASSWORD:-secret}
+  nginx:
+    content: |
+      client_max_body_size 5m;
+  nginx_main_tls_crt:
+    environment: TLS_CERTIFICATE
+  nginx_main_tls_key:
+    environment: TLS_KEY
+  nginx_app_tls_crt:
+    environment: APP_TLS_CERTIFICATE
+  nginx_app_tls_key:
+    environment: APP_TLS_KEY
+  nginx_stream:
+    content: |
+      # stream {
+      #   server {
+      #     listen 1884 ssl;
+      #     ssl_protocols TLSv1.2;
+      #     ssl_certificate /etc/nginx/certs/${DOMAIN}.crt;
+      #     ssl_certificate_key /etc/nginx/certs/${DOMAIN}.key;
+      #     proxy_pass broker:1883;
+      #   }
+      # }
+  postgres_db_setup:
+    content: |
+      #!/bin/sh
+      set -e
+      psql -v ON_ERROR_STOP=1 -U root <<-ESQL
+        CREATE USER ${DB_USER:-forge} WITH PASSWORD '${DB_PASSWORD:-secret}';
+        CREATE DATABASE flowforge;
+      ESQL
+      psql -v ON_ERROR_STOP=1 -U root flowforge <<-ESQL
+        GRANT ALL PRIVILEGES ON DATABASE flowforge TO ${DB_USER:-forge};
+        GRANT ALL ON SCHEMA public TO ${DB_USER:-forge};
+      ESQL
+  postgres_context_setup:
+    content: |
+      #!/bin/sh
+      set -e
+      psql -v ON_ERROR_STOP=1 -U root <<-ESQL
+        SELECT 'CREATE DATABASE "ff-context"' WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'ff-context')\gexec
+      ESQL
+      psql -v ON_ERROR_STOP=1 -U root "ff-context" <<-ESQL
+        GRANT ALL PRIVILEGES ON DATABASE "ff-context" TO "${DB_USER:-forge}";
+        GRANT ALL ON SCHEMA public TO ${DB_USER:-forge};
+      ESQL
+  emqx:
+    content: |
+      authentication = [
+        {
+          backend = http
+          body {
+            clientId = "$${clientid}"
+            password = "$${password}"
+            username = "$${username}"
+          }
+          connect_timeout = "15s"
+          enable = true
+          enable_pipelining = 1
+          headers {
+            content-type = "application/json"
+          }
+          mechanism = password_based
+          method = post
+          pool_size = 8
+          request_timeout = "15s"
+          ssl {
+            ciphers = []
+            depth = 10
+            enable = false
+            hibernate_after = "5s"
+            log_level = notice
+            reuse_sessions = true
+            secure_renegotiate = true
+            verify = verify_peer
+            versions = [
+              "tlsv1.3",
+              "tlsv1.2"
+            ]
+          }
+          url = "http://forge:3000/api/comms/v2/auth"
+        },
+        {
+          backend = built_in_database
+          bootstrap_file = "$${EMQX_ETC_DIR}/auth-built-in-db-bootstrap.csv"
+          bootstrap_type = plain
+          enable = true
+          mechanism = password_based
+          password_hash_algorithm {name = plain, salt_position = disable}
+          user_id_type = username
+        }
+      ]
+      authorization {
+        cache {
+          enable = true
+          excludes = []
+          max_size = 32
+          ttl = "1m"
+        }
+        deny_action = ignore
+        no_match = allow
+        sources = [
+          {
+            body {
+              action = "$${action}"
+              topic = "$${topic}"
+              username = "$${username}"
+            }
+            connect_timeout = "15s"
+            enable = true
+            enable_pipelining = 1
+            headers {
+              content-type = "application/json"
+            }
+            method = post
+            pool_size = 8
+            request_timeout = "30s"
+            ssl {
+              ciphers = []
+              depth = 10
+              enable = false
+              hibernate_after = "5s"
+              log_level = notice
+              reuse_sessions = true
+              secure_renegotiate = true
+              verify = verify_peer
+              versions = [
+                "tlsv1.3",
+                "tlsv1.2"
+              ]
+            }
+            type = http
+            url = "http://forge:3000/api/comms/v2/acls"
+          }
+        ]
+      }
+      mqtt {
+        max_packet_size: 128MB
+      }
+      listeners {
+        ssl {
+          default {
+            acceptors = 16
+            access_rules = [
+              "allow all"
+            ]
+            bind = "0.0.0.0:8883"
+            enable = false
+            enable_authn = true
+            max_conn_rate = infinity
+            max_connections = infinity
+            mountpoint = "$${client_attrs.team}"
+            proxy_protocol = false
+            proxy_protocol_timeout = "3s"
+            ssl_options {
+              cacertfile = "$${EMQX_ETC_DIR}/certs/cacert.pem"
+              certfile = "$${EMQX_ETC_DIR}/certs/cert.pem"
+              ciphers = []
+              client_renegotiation = true
+              depth = 10
+              enable_crl_check = false
+              fail_if_no_peer_cert = false
+              gc_after_handshake = false
+              handshake_timeout = "15s"
+              hibernate_after = "5s"
+              honor_cipher_order = true
+              keyfile = "$${EMQX_ETC_DIR}/certs/key.pem"
+              log_level = notice
+              ocsp {
+                enable_ocsp_stapling = false
+                refresh_http_timeout = "15s"
+                refresh_interval = "5m"
+              }
+              reuse_sessions = true
+              secure_renegotiate = true
+              verify = verify_none
+              versions = [
+                "tlsv1.3",
+                "tlsv1.2"
+              ]
+            }
+            tcp_options {
+              active_n = 100
+              backlog = 1024
+              buffer = "4KB"
+              high_watermark = "1MB"
+              keepalive = none
+              nodelay = true
+              reuseaddr = true
+              send_timeout = "15s"
+              send_timeout_close = true
+            }
+            zone = default
+          }
+        }
+        tcp {
+          default {
+            acceptors = 16
+            access_rules = [
+              "allow all"
+            ]
+            bind = "0.0.0.0:1883"
+            enable = true
+            enable_authn = true
+            max_conn_rate = infinity
+            max_connections = infinity
+            mountpoint = "$${client_attrs.team}"
+            proxy_protocol = false
+            proxy_protocol_timeout = "3s"
+            tcp_options {
+              active_n = 100
+              backlog = 1024
+              buffer = "4KB"
+              high_watermark = "1MB"
+              keepalive = none
+              nodelay = true
+              reuseaddr = true
+              send_timeout = "15s"
+              send_timeout_close = true
+            }
+            zone = default
+          }
+        }
+        ws {
+          default {
+            acceptors = 16
+            access_rules = [
+              "allow all"
+            ]
+            bind = "0.0.0.0:8083"
+            enable = true
+            enable_authn = true
+            max_conn_rate = infinity
+            max_connections = infinity
+            mountpoint = "$${client_attrs.team}"
+            proxy_protocol = false
+            proxy_protocol_timeout = "3s"
+            tcp_options {
+              active_n = 100
+              backlog = 1024
+              buffer = "4KB"
+              high_watermark = "1MB"
+              keepalive = none
+              nodelay = true
+              reuseaddr = true
+              send_timeout = "15s"
+              send_timeout_close = true
+            }
+            websocket {
+              allow_origin_absence = true
+              check_origin_enable = false
+              check_origins = "http://localhost:18083, http://127.0.0.1:18083"
+              compress = false
+              deflate_opts {
+                client_context_takeover = takeover
+                client_max_window_bits = 15
+                mem_level = 8
+                server_context_takeover = takeover
+                server_max_window_bits = 15
+                strategy = default
+              }
+              fail_if_no_subprotocol = true
+              idle_timeout = "7200s"
+              max_frame_size = infinity
+              mqtt_path = "/"
+              mqtt_piggyback = multiple
+              proxy_address_header = "x-forwarded-for"
+              proxy_port_header = "x-forwarded-port"
+              supported_subprotocols = "mqtt, mqtt-v3, mqtt-v3.1.1, mqtt-v5"
+              validate_utf8 = true
+            }
+            zone = default
+          }
+        }
+        wss {
+          default {
+            acceptors = 16
+            access_rules = [
+              "allow all"
+            ]
+            bind = "0.0.0.0:8084"
+            enable = false
+            enable_authn = true
+            max_conn_rate = infinity
+            max_connections = infinity
+            mountpoint = "$${client_attrs.team}"
+            proxy_protocol = false
+            proxy_protocol_timeout = "3s"
+            ssl_options {
+              cacertfile = "$${EMQX_ETC_DIR}/certs/cacert.pem"
+              certfile = "$${EMQX_ETC_DIR}/certs/cert.pem"
+              ciphers = []
+              client_renegotiation = true
+              depth = 10
+              fail_if_no_peer_cert = false
+              handshake_timeout = "15s"
+              hibernate_after = "5s"
+              honor_cipher_order = true
+              keyfile = "$${EMQX_ETC_DIR}/certs/key.pem"
+              log_level = notice
+              reuse_sessions = true
+              secure_renegotiate = true
+              verify = verify_none
+              versions = [
+                "tlsv1.3",
+                "tlsv1.2"
+              ]
+            }
+            tcp_options {
+              active_n = 100
+              backlog = 1024
+              buffer = "4KB"
+              high_watermark = "1MB"
+              keepalive = none
+              nodelay = true
+              reuseaddr = true
+              send_timeout = "15s"
+              send_timeout_close = true
+            }
+            websocket {
+              allow_origin_absence = true
+              check_origin_enable = false
+              check_origins = "http://localhost:18083, http://127.0.0.1:18083"
+              compress = false
+              deflate_opts {
+                client_context_takeover = takeover
+                client_max_window_bits = 15
+                mem_level = 8
+                server_context_takeover = takeover
+                server_max_window_bits = 15
+                strategy = default
+              }
+              fail_if_no_subprotocol = true
+              idle_timeout = "7200s"
+              max_frame_size = infinity
+              mqtt_path = "/"
+              mqtt_piggyback = multiple
+              proxy_address_header = "x-forwarded-for"
+              proxy_port_header = "x-forwarded-port"
+              supported_subprotocols = "mqtt, mqtt-v3, mqtt-v3.1.1, mqtt-v5"
+              validate_utf8 = true
+            }
+            zone = default
+          }
+        }
+      }
+      api_key {
+        bootstrap_file = "/mounted/config/api-keys"
+      }
+  emqx-api:
+    content: |
+      ${BROKER_API_KEY:-flowfuse}:${BROKER_API_SECRET:-verySecret}:administrator
+  npm-registry-config:
+    content: |
+      storage: /verdaccio/storage
+      web:
+        enable: false
+      auth:
+        ff-auth:
+          baseURL: http://forge:3000
+          adminUser: admin
+          adminSecret: ${NPM_PASSWORD:-secret}
+      packages:
+        '@*/*':
+          access: $$authenticated
+      log: { type: stdout, format: pretty, level: http }
+
+services:
+  nginx:
+    image: nginxproxy/nginx-proxy:1.10-alpine
+    networks:
+      - flowforge 
+    restart: always
+    volumes:
+      - "/var/run/docker.sock:/tmp/docker.sock:ro"
+      - "nginx-proxy-certs:/etc/nginx/certs"
+      - "nginx-proxy-html:/usr/share/nginx/html"
+    configs:
+      - source: nginx
+        target: /etc/nginx/conf.d/my_proxy.conf
+      - source: nginx_main_tls_crt
+        target: /etc/nginx/certs/${DOMAIN:?error}.crt
+      - source: nginx_main_tls_key
+        target: /etc/nginx/certs/${DOMAIN:?error}.key
+      - source: nginx_app_tls_crt
+        target: /etc/nginx/certs/${APPLICATION_DOMAIN:-forge.${DOMAIN}}.crt
+      - source: nginx_app_tls_key
+        target: /etc/nginx/certs/${APPLICATION_DOMAIN:-forge.${DOMAIN}}.key
+      - source: nginx_stream
+        target: /etc/nginx/toplevel.conf.d/mqtt.conf
+    ports:
+      - "80:80"
+      - "443:443"
+      - "1884:1884"
+    environment:
+      - HTTPS_METHOD=${TLS_ENABLED:+redirect}
+    healthcheck:
+      test: "curl -s -I http://localhost | head -n 1 | grep -q 503"
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  postgres:
+    image: postgres:14
+    networks: 
+      - flowforge
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_USER: root
+    configs:
+      - source: postgres_db_setup
+        target: /docker-entrypoint-initdb.d/01-setup-db.sh
+        mode: 0664
+      - source: postgres_context_setup
+        target: /docker-entrypoint-initdb.d/02-setup-context-db.sh
+        mode: 0664
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  broker:
+    image: emqx/emqx:5.8.0
+    networks:
+      - flowforge
+    restart: always
+    ports:
+      - 1883:1883
+    healthcheck:
+      test: ["CMD", "/opt/emqx/bin/emqx", "ctl", "status"]
+      interval: 5s
+      timeout: 25s
+      retries: 5
+    environment:
+      - "VIRTUAL_HOST=broker.${DOMAIN:?error},mqtt.${DOMAIN:?error}"
+      - "VIRTUAL_PORT=8083"
+      - "LETSENCRYPT_HOST=broker.${DOMAIN:?error},mqtt.${DOMAIN:?error}"
+      - "EMQX_DASHBOARD__DEFAULT_PASSWORD=topSecret"
+    configs:
+      - source: emqx
+        target: /opt/emqx/data/configs/cluster.hocon
+        mode: 0664
+      - source: emqx-api
+        target: /mounted/config/api-keys
+        mode: 0664
+    volumes:
+      - emqx:/opt/emqx/data
+
+  forge:
+    image: "flowfuse/forge-docker:3.3.2"
+    networks: 
+      - flowforge
+    restart: always
+    environment:
+      - "VIRTUAL_HOST=${APPLICATION_DOMAIN:-forge.${DOMAIN}}"
+      - "LETSENCRYPT_HOST=${APPLICATION_DOMAIN:-forge.${DOMAIN}}"
+#      - "NODE_EXTRA_CA_CERTS=/usr/local/ssl-certs/chain.pem"
+    configs:
+      - source: flowfuse
+        target: /usr/src/forge/etc/flowforge.yml
+    volumes:
+      - "/var/run/docker.sock:/tmp/docker.sock"
+      - flowfuse-persistent-storage:/opt/persistent-storage
+#      - ${DOCKER_DRIVER_PRIVATE_CA_PATH}:/usr/local/ssl-certs/chain.pem
+    depends_on:
+      - "postgres"
+      - "nginx"
+      - "broker"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  file-server:
+    image: "flowfuse/file-server:3.3.2"
+    networks:
+      - flowforge
+    restart: always
+    configs:
+      - source: flowfuse_storage
+        target: /usr/src/flowforge-file-server/etc/flowforge-storage.yml
+    volumes:
+      - fileStorage:/usr/src/flowforge-file-server/var/root
+    depends_on:
+      - "forge"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3001/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) }).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  acme:
+    image: nginxproxy/acme-companion:2.6.0
+    networks:
+      - flowforge
+    restart: always
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "acme:/etc/acme.sh"
+    volumes_from:
+      - nginx:rw
+    environment:
+      - "DEFAULT_EMAIL=mail@${DOMAIN:?error}"
+    depends_on:
+      - "nginx"
+    profiles:
+      - autotls
+
+  npm-registry:
+    image: "flowfuse/npm-registry:0.0.1"
+    networks:
+      - flowforge
+    restart: always
+    environment:
+      - "VIRTUAL_HOST=npm.${DOMAIN:?error}"
+      - "VIRTUAL_PORT=4873"
+      - "LETSENCRYPT_HOST=npm.${DOMAIN}"
+    configs:
+      - source: npm-registry-config
+        target: /verdaccio/conf/config.yaml
+    volumes:
+      - "npm-registry:/verdaccio/storage"
+    depends_on:
+      - nginx
+
+networks:
+  flowforge:
+
+volumes:
+  flowfuse-persistent-storage:
+  db:
+  nginx-proxy-certs:
+  nginx-proxy-html:
+  fileStorage:
+  acme:
+  emqx:
+  npm-registry:
