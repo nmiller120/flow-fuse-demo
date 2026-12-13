@@ -8,10 +8,10 @@ for (const node of flow) {
     switch (node.type) {
         case "tab":
             node.label = siteName;
-            node.info = `Simulates production on four ${siteName} lines and publishes each count to Mosquitto.`;
+            node.info = `Simulates OEE on four ${siteName} lines and publishes each snapshot to Mosquitto.`;
             break;
         case "mqtt out":
-            node.topic = node.topic.replace(/^factory\/indianapolis\//, `factory/${siteSlug}/`);
+            node.topic = node.topic.replace(/^Factory\/Indianapolis\//, `Factory/${siteName}/`);
             break;
         case "mqtt-broker":
             node.clientid = `${siteSlug}-production-publisher`;
