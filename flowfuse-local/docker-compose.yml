@@ -456,7 +456,7 @@ services:
     image: nginxproxy/nginx-proxy:1.10-alpine
     networks:
       - flowforge 
-    restart: always
+    restart: unless-stopped
     volumes:
       - "/var/run/docker.sock:/tmp/docker.sock:ro"
       - "nginx-proxy-certs:/etc/nginx/certs"
@@ -491,7 +491,7 @@ services:
     image: postgres:14
     networks: 
       - flowforge
-    restart: always
+    restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: secret
       POSTGRES_USER: root
@@ -515,7 +515,7 @@ services:
     image: emqx/emqx:5.8.0
     networks:
       - flowforge
-    restart: always
+    restart: unless-stopped
     ports:
       - 1883:1883
     healthcheck:
@@ -542,7 +542,7 @@ services:
     image: "flowfuse/forge-docker:3.3.2"
     networks: 
       - flowforge
-    restart: always
+    restart: unless-stopped
     environment:
       - "VIRTUAL_HOST=${APPLICATION_DOMAIN:-forge.${DOMAIN}}"
       - "LETSENCRYPT_HOST=${APPLICATION_DOMAIN:-forge.${DOMAIN}}"
@@ -569,7 +569,7 @@ services:
     image: "flowfuse/file-server:3.3.2"
     networks:
       - flowforge
-    restart: always
+    restart: unless-stopped
     configs:
       - source: flowfuse_storage
         target: /usr/src/flowforge-file-server/etc/flowforge-storage.yml
@@ -588,7 +588,7 @@ services:
     image: nginxproxy/acme-companion:2.6.0
     networks:
       - flowforge
-    restart: always
+    restart: unless-stopped
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
       - "acme:/etc/acme.sh"
@@ -605,7 +605,7 @@ services:
     image: "flowfuse/npm-registry:0.0.1"
     networks:
       - flowforge
-    restart: always
+    restart: unless-stopped
     environment:
       - "VIRTUAL_HOST=npm.${DOMAIN:?error}"
       - "VIRTUAL_PORT=4873"

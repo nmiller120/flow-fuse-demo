@@ -3,6 +3,7 @@ services:
     image: nginx:alpine
     ports: !override
       - "127.0.0.1:3080:3080"
+      - "192.168.1.156:3080:3080"
     volumes: !override
       - ./proxy.conf:/etc/nginx/conf.d/default.conf:ro
     configs: !reset []

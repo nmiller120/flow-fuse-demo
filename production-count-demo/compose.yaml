@@ -2,19 +2,27 @@ name: production-count-demo
 
 services:
   mosquitto:
+    restart: unless-stopped
     image: eclipse-mosquitto:2
     ports:
-      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
+      - "192.168.1.156:${MQTT_PORT:-1883}:1883"
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
   node-red:
+    volumes:
+      - node-red-data:/data
+    restart: unless-stopped
     build: .
     hostname: indianapolis
     depends_on:
       - mosquitto
     ports:
       - "127.0.0.1:${NODE_RED_PORT:-1880}:1880"
+      - "192.168.1.156:${NODE_RED_PORT:-1880}:1880"
   columbus:
+    volumes:
+      - columbus-data:/data
+    restart: unless-stopped
     build:
       context: .
       args:
@@ -25,7 +33,11 @@ services:
       - mosquitto
     ports:
       - "127.0.0.1:${COLUMBUS_PORT:-1881}:1880"
+      - "192.168.1.156:${COLUMBUS_PORT:-1881}:1880"
   ann-arbor:
+    volumes:
+      - ann-arbor-data:/data
+    restart: unless-stopped
     build:
       context: .
       args:
@@ -36,8 +48,12 @@ services:
       - mosquitto
     ports:
       - "127.0.0.1:${ANN_ARBOR_PORT:-1882}:1880"
+      - "192.168.1.156:${ANN_ARBOR_PORT:-1882}:1880"
 
   detroit:
+    volumes:
+      - detroit-data:/data
+    restart: unless-stopped
     build:
       context: .
       args:
@@ -48,3 +64,10 @@ services:
       - mosquitto
     ports:
       - "127.0.0.1:${DETROIT_PORT:-1884}:1880"
+      - "192.168.1.156:${DETROIT_PORT:-1884}:1880"
+
+volumes:
+  node-red-data:
+  columbus-data:
+  ann-arbor-data:
+  detroit-data:

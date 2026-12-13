@@ -1,0 +1,8 @@
+services:
+  ignition:
+    mem_limit: 3g
+    command: ["-n", "hm-svr-02-dev", "-m", "2048"]
+  sqlserver:
+    mem_limit: 3g
+    environment:
+      MSSQL_MEMORY_LIMIT_MB: "2048"
