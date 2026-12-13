@@ -1,0 +1,631 @@
+{
+  "custom": {},
+  "params": {
+    "timeLoss": {
+      "downtimeMinutes": 15,
+      "excludedMinutes": 0,
+      "rateLossMinutes": 90,
+      "scrapLossMinutes": 45,
+      "shiftMinutes": 480
+    }
+  },
+  "propConfig": {
+    "params.timeLoss": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 410,
+      "width": 850
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Heading"
+        },
+        "position": {
+          "basis": "36px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "boxSizing": "border-box",
+            "color": "#EDF3F6",
+            "fontFamily": "sans-serif",
+            "fontSize": 24,
+            "fontWeight": 600
+          },
+          "text": "OEE time loss"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Oee"
+        },
+        "position": {
+          "basis": "28px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "if(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) \u003e 0, numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}) * 100 / ({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \"% OEE (\" + numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}), \"0.##\") + \" of \" + numberFormat(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \" planned min)\", \"OEE unavailable (zero planned minutes)\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "boxSizing": "border-box",
+            "color": "#ABBBC5",
+            "fontFamily": "sans-serif",
+            "fontSize": 15
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ShiftLabel"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Shift time  ·  \" + numberFormat({view.params.timeLoss.shiftMinutes}, \"0.##\") + \" min\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#EDF3F6",
+                "fontFamily": "sans-serif",
+                "fontSize": 13
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "ShiftRemaining"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ({view.params.timeLoss.shiftMinutes}) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#3F9B68",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ShiftTrack"
+            },
+            "position": {
+              "basis": "23px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#283542",
+                "borderRadius": 4,
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Shift"
+        },
+        "position": {
+          "basis": "58px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "PlannedLabel"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Planned production time  ·  \" + numberFormat(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \" min\" + \"    |    Excluded time  \" + numberFormat({view.params.timeLoss.excludedMinutes}, \"0.##\") + \" min\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#EDF3F6",
+                "fontFamily": "sans-serif",
+                "fontSize": 13
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PlannedRemaining"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * (({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes})) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#3F9B68",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "PlannedLoss"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ({view.params.timeLoss.excludedMinutes}) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#C84846",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "PlannedTrack"
+            },
+            "position": {
+              "basis": "23px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#283542",
+                "borderRadius": 4,
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Planned"
+        },
+        "position": {
+          "basis": "58px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "RunLabel"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Run time  ·  \" + numberFormat((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}), \"0.##\") + \" min\" + \"    |    Downtime  \" + numberFormat({view.params.timeLoss.downtimeMinutes}, \"0.##\") + \" min\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#EDF3F6",
+                "fontFamily": "sans-serif",
+                "fontSize": 13
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "RunRemaining"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes})) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#3F9B68",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "RunLoss"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ({view.params.timeLoss.downtimeMinutes}) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#C84846",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "RunTrack"
+            },
+            "position": {
+              "basis": "23px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#283542",
+                "borderRadius": 4,
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Run"
+        },
+        "position": {
+          "basis": "58px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "NetLabel"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Net run time  ·  \" + numberFormat(((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}), \"0.##\") + \" min\" + \"    |    Rate loss  \" + numberFormat({view.params.timeLoss.rateLossMinutes}, \"0.##\") + \" min\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#EDF3F6",
+                "fontFamily": "sans-serif",
+                "fontSize": 13
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "NetRemaining"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * (((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes})) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#3F9B68",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "NetLoss"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ({view.params.timeLoss.rateLossMinutes}) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#C84846",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "NetTrack"
+            },
+            "position": {
+              "basis": "23px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#283542",
+                "borderRadius": 4,
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Net"
+        },
+        "position": {
+          "basis": "58px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ProductiveLabel"
+            },
+            "position": {
+              "basis": "29px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "\"Fully productive time  ·  \" + numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}), \"0.##\") + \" min\" + \"    |    Scrap loss  \" + numberFormat({view.params.timeLoss.scrapLossMinutes}, \"0.##\") + \" min\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#EDF3F6",
+                "fontFamily": "sans-serif",
+                "fontSize": 13
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "ProductiveRemaining"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes})) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#3F9B68",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "meta": {
+                  "name": "ProductiveLoss"
+                },
+                "position": {
+                  "shrink": 0
+                },
+                "propConfig": {
+                  "position.basis": {
+                    "binding": {
+                      "config": {
+                        "expression": "numberFormat(if({view.params.timeLoss.shiftMinutes} \u003e 0, 100 * ({view.params.timeLoss.scrapLossMinutes}) / {view.params.timeLoss.shiftMinutes}, 0), \"0.######\") + \"%\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "backgroundColor": "#C84846",
+                    "minWidth": 0
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "ProductiveTrack"
+            },
+            "position": {
+              "basis": "23px",
+              "shrink": 0
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#283542",
+                "borderRadius": 4,
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Productive"
+        },
+        "position": {
+          "basis": "58px",
+          "shrink": 0
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "boxSizing": "border-box",
+        "padding": "16px 20px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

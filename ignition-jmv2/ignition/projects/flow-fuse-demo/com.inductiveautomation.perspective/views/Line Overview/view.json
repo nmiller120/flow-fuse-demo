@@ -1,0 +1,64 @@
+{
+  "custom": {
+    "tagpath": "[Enterprise]Factory/Indianapolis/Line_1"
+  },
+  "params": {
+    "line": "Line_1",
+    "site": "Indianapolis"
+  },
+  "propConfig": {
+    "custom.tagpath": {
+      "binding": {
+        "config": {
+          "expression": "concat(\"[Enterprise]Factory/\", {view.params.site}, \"/\", {view.params.line})\r\n"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.line": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.site": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.params.tagpath": {
+            "binding": {
+              "config": {
+                "path": "view.custom.tagpath"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "Dashboards/Line Overview Dashboard"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center"
+    },
+    "type": "ia.container.flex"
+  }
+}

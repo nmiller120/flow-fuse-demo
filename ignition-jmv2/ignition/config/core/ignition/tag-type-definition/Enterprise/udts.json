@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Line",
+    "tagType": "UdtType",
+    "tags": [
+      {
+        "dataType": "DataSet",
+        "name": "Consumptions",
+        "tagType": "AtomicTag",
+        "value": null,
+        "valueSource": "memory"
+      },
+      {
+        "dataType": "Document",
+        "name": "Finished Goods",
+        "tagType": "AtomicTag",
+        "value": null,
+        "valueSource": "memory"
+      },
+      {
+        "name": "OEE",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "dataType": "Float4",
+            "defaultValue": null,
+            "name": "Availability",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "name": "Count",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "defaultValue": null,
+            "name": "Downtime",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "defaultValue": null,
+            "name": "OEE",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "defaultValue": null,
+            "name": "Performance",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "name": "Quality",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "defaultValue": null,
+            "name": "Rate",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "name": "Scrap",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          },
+          {
+            "dataType": "Float4",
+            "defaultValue": null,
+            "name": "Status",
+            "tagType": "AtomicTag",
+            "value": null,
+            "valueSource": "memory"
+          }
+        ]
+      }
+    ]
+  }
+]

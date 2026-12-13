@@ -1,0 +1,681 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 580,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "DowntimeParetoChart"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "background": {
+            "opacity": 0,
+            "render": "color"
+          },
+          "dataSources": {
+            "downtime": [
+              {
+                "cause": "Equipment breakdown",
+                "cumulative_percent": 35,
+                "downtime_minutes": 350,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Material shortage",
+                "cumulative_percent": 57,
+                "downtime_minutes": 220,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Setup and changeover",
+                "cumulative_percent": 72,
+                "downtime_minutes": 150,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Quality hold",
+                "cumulative_percent": 82,
+                "downtime_minutes": 100,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Sensor fault",
+                "cumulative_percent": 89.5,
+                "downtime_minutes": 75,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Staffing shortage",
+                "cumulative_percent": 94.5,
+                "downtime_minutes": 50,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Utility interruption",
+                "cumulative_percent": 98,
+                "downtime_minutes": 35,
+                "reference_percent": 80
+              },
+              {
+                "cause": "Other",
+                "cumulative_percent": 100,
+                "downtime_minutes": 20,
+                "reference_percent": 80
+              }
+            ]
+          },
+          "legend": {
+            "labels": {
+              "font": {
+                "color": "#E5E7EB"
+              }
+            }
+          },
+          "series": [
+            {
+              "candlestick": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 1,
+                    "width": 1
+                  }
+                },
+                "high": {
+                  "x": "",
+                  "y": ""
+                },
+                "low": {
+                  "x": "",
+                  "y": ""
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "column": {
+                "appearance": {
+                  "deriveFieldsFromData": {
+                    "fill": {
+                      "color": "",
+                      "opacity": ""
+                    },
+                    "stroke": {
+                      "color": "",
+                      "opacity": "",
+                      "width": ""
+                    }
+                  },
+                  "fill": {
+                    "color": "#3578BD",
+                    "opacity": 1
+                  },
+                  "heatRules": {
+                    "dataField": "",
+                    "enabled": false,
+                    "max": "",
+                    "min": ""
+                  },
+                  "height": null,
+                  "stacked": false,
+                  "stroke": {
+                    "color": "",
+                    "opacity": 0,
+                    "width": 1
+                  },
+                  "width": null
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "data": {
+                "source": "downtime",
+                "x": "cause",
+                "y": "downtime_minutes"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "Downtime (min)"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": false,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "label": {
+                        "hideOversized": true,
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}",
+                        "truncate": true
+                      },
+                      "radius": 5,
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "getFillFromObject": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      }
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "name": "downtime",
+              "render": "column",
+              "stepLine": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "deriveFieldsFromData": {
+                        "fill": {
+                          "color": "",
+                          "opacity": ""
+                        },
+                        "rotation": "",
+                        "stroke": {
+                          "color": "",
+                          "opacity": "",
+                          "width": ""
+                        }
+                      },
+                      "enabled": true,
+                      "fill": {
+                        "color": "",
+                        "opacity": 1
+                      },
+                      "heatRules": {
+                        "dataField": "",
+                        "enabled": false,
+                        "max": 100,
+                        "min": 2
+                      },
+                      "label": {
+                        "hideOversized": true,
+                        "position": {
+                          "dx": 0,
+                          "dy": 0
+                        },
+                        "text": "{value}",
+                        "truncate": true
+                      },
+                      "radius": 5,
+                      "render": "circle",
+                      "rotation": 0,
+                      "stroke": {
+                        "color": "",
+                        "opacity": 1,
+                        "width": 1
+                      },
+                      "tooltip": {
+                        "background": {
+                          "color": "",
+                          "opacity": 1
+                        },
+                        "cornerRadius": 3,
+                        "enabled": true,
+                        "getFillFromObject": true,
+                        "pointerLength": 4,
+                        "text": "{name}: [bold]{valueY}[/]"
+                      }
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "color": "",
+                    "opacity": 0
+                  },
+                  "minDistance": 0.5,
+                  "stroke": {
+                    "color": "",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                },
+                "open": {
+                  "x": "",
+                  "y": ""
+                }
+              },
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": "{categoryX}: {valueY} min"
+              },
+              "visible": true,
+              "xAxis": "cause",
+              "yAxis": "minutes",
+              "zIndex": 0
+            },
+            {
+              "data": {
+                "source": "downtime",
+                "x": "cause",
+                "y": "reference_percent"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "80% reference"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [],
+                  "connect": true,
+                  "fill": {
+                    "opacity": 0
+                  },
+                  "stroke": {
+                    "color": "#6B7280",
+                    "dashArray": "6,4",
+                    "opacity": 1,
+                    "width": 2
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                }
+              },
+              "name": "reference",
+              "render": "line",
+              "tooltip": {
+                "enabled": false
+              },
+              "visible": true,
+              "xAxis": "cause",
+              "yAxis": "percent",
+              "zIndex": 1
+            },
+            {
+              "data": {
+                "source": "downtime",
+                "x": "cause",
+                "y": "cumulative_percent"
+              },
+              "defaultState": {
+                "visible": true
+              },
+              "hiddenInLegend": false,
+              "label": {
+                "text": "Cumulative (%)"
+              },
+              "line": {
+                "appearance": {
+                  "bullets": [
+                    {
+                      "enabled": true,
+                      "fill": {
+                        "color": "#C45B19",
+                        "opacity": 1
+                      },
+                      "height": 8,
+                      "render": "circle",
+                      "stroke": {
+                        "opacity": 0
+                      },
+                      "tooltip": {
+                        "enabled": true,
+                        "text": "{categoryX}: {valueY}% cumulative"
+                      },
+                      "width": 8
+                    }
+                  ],
+                  "connect": true,
+                  "fill": {
+                    "opacity": 0
+                  },
+                  "stroke": {
+                    "color": "#C45B19",
+                    "dashArray": "",
+                    "opacity": 1,
+                    "width": 3
+                  },
+                  "tensionX": 1,
+                  "tensionY": 1
+                }
+              },
+              "name": "cumulative",
+              "render": "line",
+              "tooltip": {
+                "enabled": true,
+                "text": "{categoryX}: {valueY}% cumulative"
+              },
+              "visible": true,
+              "xAxis": "cause",
+              "yAxis": "percent",
+              "zIndex": 2
+            }
+          ],
+          "style": {
+            "backgroundColor": "transparent",
+            "overflow": "visible"
+          },
+          "title": {
+            "appearance": {
+              "color": "#FFFFFF"
+            },
+            "text": "Production downtime by cause"
+          },
+          "xAxes": [
+            {
+              "appearance": {
+                "font": {
+                  "size": "",
+                  "weight": 500
+                },
+                "grid": {
+                  "color": "",
+                  "dashArray": "",
+                  "minDistance": 25,
+                  "opacity": 0,
+                  "position": 0.5
+                },
+                "inside": false,
+                "labels": {
+                  "color": "#E5E7EB",
+                  "horizontalCenter": "right",
+                  "opacity": 1,
+                  "rotation": -35,
+                  "verticalCenter": "middle"
+                },
+                "opposite": false
+              },
+              "category": {
+                "break": {
+                  "enabled": false,
+                  "endCategory": "",
+                  "size": 0.05,
+                  "startCategory": ""
+                }
+              },
+              "date": {
+                "baseInterval": {
+                  "count": 1,
+                  "enabled": false,
+                  "skipEmptyPeriods": false,
+                  "timeUnit": "hour"
+                },
+                "break": {
+                  "enabled": false,
+                  "endDate": "",
+                  "size": 0.05,
+                  "startDate": ""
+                },
+                "format": "M/d/yyyy HH:mm:ss",
+                "inputFormat": "yyyy-MM-dd kk:mm:ss",
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "inversed": false,
+              "label": {
+                "color": "",
+                "enabled": true,
+                "text": ""
+              },
+              "name": "cause",
+              "render": "category",
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": ""
+              },
+              "value": {
+                "break": {
+                  "enabled": false,
+                  "endValue": 100,
+                  "size": 0.05,
+                  "startValue": 0
+                },
+                "format": "#,###.##",
+                "logarithmic": false,
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "visible": true
+            }
+          ],
+          "yAxes": [
+            {
+              "appearance": {
+                "font": {
+                  "size": "",
+                  "weight": 500
+                },
+                "grid": {
+                  "color": "",
+                  "dashArray": "",
+                  "minDistance": null,
+                  "opacity": 0.15,
+                  "position": 0.5
+                },
+                "inside": false,
+                "labels": {
+                  "color": "#E5E7EB",
+                  "horizontalCenter": "middle",
+                  "opacity": 1,
+                  "rotation": 0,
+                  "verticalCenter": "middle"
+                },
+                "opposite": false
+              },
+              "category": {
+                "break": {
+                  "enabled": false,
+                  "endCategory": "",
+                  "size": 0.05,
+                  "startCategory": ""
+                }
+              },
+              "date": {
+                "baseInterval": {
+                  "count": 1,
+                  "enabled": false,
+                  "skipEmptyPeriods": false,
+                  "timeUnit": "hour"
+                },
+                "break": {
+                  "enabled": false,
+                  "endDate": "",
+                  "size": 0.05,
+                  "startDate": ""
+                },
+                "format": "M/d/yyyy HH:mm:ss",
+                "inputFormat": "yyyy-MM-dd kk:mm:ss",
+                "range": {
+                  "max": "",
+                  "min": "",
+                  "useStrict": false
+                }
+              },
+              "inversed": false,
+              "label": {
+                "color": "#E5E7EB",
+                "enabled": true,
+                "text": "Downtime (min)"
+              },
+              "name": "minutes",
+              "render": "value",
+              "tooltip": {
+                "background": {
+                  "color": "",
+                  "opacity": 1
+                },
+                "cornerRadius": 3,
+                "enabled": true,
+                "pointerLength": 4,
+                "text": ""
+              },
+              "value": {
+                "break": {
+                  "enabled": false,
+                  "endValue": 100,
+                  "size": 0.05,
+                  "startValue": 0
+                },
+                "format": "0",
+                "logarithmic": false,
+                "range": {
+                  "max": 400,
+                  "min": 0,
+                  "useStrict": true
+                }
+              },
+              "visible": true
+            },
+            {
+              "appearance": {
+                "grid": {
+                  "opacity": 0
+                },
+                "labels": {
+                  "color": "#E5E7EB",
+                  "opacity": 1
+                },
+                "opposite": true
+              },
+              "label": {
+                "color": "#E5E7EB",
+                "enabled": true,
+                "text": "Cumulative (%)"
+              },
+              "name": "percent",
+              "render": "value",
+              "value": {
+                "format": "0",
+                "range": {
+                  "max": 100,
+                  "min": 0,
+                  "useStrict": true
+                }
+              },
+              "visible": true
+            }
+          ]
+        },
+        "type": "ia.chart.xy"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible",
+        "padding": "16px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

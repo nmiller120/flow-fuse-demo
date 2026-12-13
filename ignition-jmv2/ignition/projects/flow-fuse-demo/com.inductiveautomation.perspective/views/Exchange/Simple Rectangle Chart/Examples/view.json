@@ -1,0 +1,308 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 510,
+      "width": 652
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Compressor"
+        },
+        "props": {
+          "params": {
+            "chartBorder": {
+              "color": "var(--neutral-50)",
+              "radius": "0px",
+              "width": "0px"
+            },
+            "chartFlex": {
+              "basis": "25px",
+              "grow": false
+            },
+            "data": [
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736320119337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736322148337
+              },
+              {
+                "compressorStatus": 2,
+                "timestamp": 1736325399337
+              },
+              {
+                "compressorStatus": 4,
+                "timestamp": 1736326561337
+              },
+              {
+                "compressorStatus": 2,
+                "timestamp": 1736327805337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736328946337
+              },
+              {
+                "compressorStatus": 3,
+                "timestamp": 1736333635337
+              },
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736334867337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736341474337
+              },
+              {
+                "compressorStatus": 3,
+                "timestamp": 1736342573337
+              },
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736343577337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736347572337
+              },
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736350317337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736352933337
+              },
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736355980337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736356427337
+              },
+              {
+                "compressorStatus": 0,
+                "timestamp": 1736361711337
+              },
+              {
+                "compressorStatus": 1,
+                "timestamp": 1736362835337
+              }
+            ],
+            "dateRange": {
+              "dateFormat": "MM/dd/yyyy h:mm a",
+              "display": true,
+              "spaceBetween": false,
+              "textStyle": {}
+            },
+            "definitions": [
+              {
+                "color": "var(--qual-2)",
+                "label": "Available",
+                "value": 0
+              },
+              {
+                "color": "var(--indicator)",
+                "label": "Running",
+                "value": 1
+              },
+              {
+                "color": "var(--error)",
+                "label": "Run Fault",
+                "value": 2
+              },
+              {
+                "color": "var(--neutral-50)",
+                "label": "Unavailable",
+                "value": 3
+              },
+              {
+                "color": "var(--qual-1)",
+                "label": "Stuck Relay",
+                "value": 4
+              }
+            ],
+            "fallbackColor": "var(--neutral-80)",
+            "historicalMode": {
+              "enabled": true,
+              "endDate": {
+                "$": [
+                  "ts",
+                  192,
+                  1738185895820
+                ],
+                "$ts": 1736365797000
+              }
+            },
+            "legend": {
+              "display": true,
+              "icon": {
+                "height": 24,
+                "width": 24
+              },
+              "textStyle": {}
+            },
+            "minChartHeight": "10px",
+            "timestampField": "timestamp",
+            "title": {
+              "display": true,
+              "text": "Compressor",
+              "textStyle": {}
+            },
+            "tooltipDateFormat": "MM/dd h:mm a",
+            "valueField": "compressorStatus"
+          },
+          "path": "Exchange/Simple Rectangle Chart/Simple Rectangle Chart Detailed"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Condenser Pump"
+        },
+        "props": {
+          "params": {
+            "chartBorder": {
+              "color": "var(--neutral-50)",
+              "radius": "0px",
+              "width": "0px"
+            },
+            "chartFlex": {
+              "basis": "25px",
+              "grow": false
+            },
+            "data": {
+              "$": [
+                "ds",
+                192,
+                1738284636404
+              ],
+              "$columns": [
+                {
+                  "data": [
+                    1736815610364,
+                    1736819486364,
+                    1736824330364,
+                    1736825898364,
+                    1736830560364,
+                    1736831721364,
+                    1736841236364,
+                    1736843979364,
+                    1736855560364,
+                    1736860172364,
+                    1736866722364,
+                    1736868665364,
+                    1736875145364,
+                    1736877233364,
+                    1736884140364,
+                    1736890002364,
+                    1736898477364
+                  ],
+                  "name": "t_stamp",
+                  "type": "Date"
+                },
+                {
+                  "data": [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    0,
+                    1,
+                    2,
+                    1,
+                    0,
+                    1,
+                    0
+                  ],
+                  "name": "condenserState",
+                  "type": "Integer"
+                }
+              ]
+            },
+            "dateRange": {
+              "dateFormat": "MM/dd/yyyy h:mm a",
+              "display": true,
+              "spaceBetween": false,
+              "textStyle": {}
+            },
+            "definitions": [
+              {
+                "color": "var(--neutral-50)",
+                "label": "Off",
+                "value": 0
+              },
+              {
+                "color": "var(--indicator)",
+                "label": "Running",
+                "value": 1
+              },
+              {
+                "color": "var(--error)",
+                "label": "Run Fault",
+                "value": 2
+              }
+            ],
+            "fallbackColor": "var(--neutral-80)",
+            "historicalMode": {
+              "enabled": true,
+              "endDate": {
+                "$": [
+                  "ts",
+                  192,
+                  1738186350177
+                ],
+                "$ts": 1736902377000
+              }
+            },
+            "legend": {
+              "display": true,
+              "icon": {
+                "height": 24,
+                "width": 24
+              },
+              "textStyle": {}
+            },
+            "minChartHeight": "10px",
+            "timestampField": "t_stamp",
+            "title": {
+              "display": true,
+              "text": "Condenser Pump",
+              "textStyle": {}
+            },
+            "tooltipDateFormat": "MM/dd h:mm a",
+            "valueField": "condenserState"
+          },
+          "path": "Exchange/Simple Rectangle Chart/Simple Rectangle Chart Detailed"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-evenly",
+      "style": {
+        "padding": "15px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

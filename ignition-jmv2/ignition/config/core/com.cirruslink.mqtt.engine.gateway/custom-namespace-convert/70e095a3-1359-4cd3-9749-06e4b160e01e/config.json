@@ -1,0 +1,7 @@
+{
+  "customNamespace": "Factory Production",
+  "orderIndex": 0,
+  "regex": false,
+  "replacement": "_",
+  "source": "."
+}

@@ -1,0 +1,246 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 174,
+      "width": 565
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "20px"
+                  },
+                  "text": "Production Line"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Condenser Pump"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "chartBorder": {
+                      "color": "var(--neutral-50)",
+                      "radius": "0px",
+                      "width": "0px"
+                    },
+                    "chartFlex": {
+                      "basis": "25px",
+                      "grow": false
+                    },
+                    "data": {
+                      "$": [
+                        "ds",
+                        192,
+                        1738284636404
+                      ],
+                      "$columns": [
+                        {
+                          "data": [
+                            1736815610364,
+                            1736819486364,
+                            1736824330364,
+                            1736825898364,
+                            1736830560364,
+                            1736831721364,
+                            1736841236364,
+                            1736843979364,
+                            1736855560364,
+                            1736860172364,
+                            1736866722364,
+                            1736868665364,
+                            1736875145364,
+                            1736877233364,
+                            1736884140364,
+                            1736890002364,
+                            1736898477364
+                          ],
+                          "name": "t_stamp",
+                          "type": "Date"
+                        },
+                        {
+                          "data": [
+                            0,
+                            1,
+                            0,
+                            1,
+                            0,
+                            1,
+                            0,
+                            1,
+                            0,
+                            1,
+                            0,
+                            1,
+                            2,
+                            1,
+                            0,
+                            1,
+                            0
+                          ],
+                          "name": "condenserState",
+                          "type": "Integer"
+                        }
+                      ]
+                    },
+                    "dateRange": {
+                      "dateFormat": "MM/dd/yyyy h:mm a",
+                      "display": true,
+                      "spaceBetween": false,
+                      "textStyle": {}
+                    },
+                    "definitions": [
+                      {
+                        "color": "var(--neutral-50)",
+                        "label": "Off",
+                        "value": 0
+                      },
+                      {
+                        "color": "var(--indicator)",
+                        "label": "Running",
+                        "value": 1
+                      },
+                      {
+                        "color": "var(--error)",
+                        "label": "Run Fault",
+                        "value": 2
+                      }
+                    ],
+                    "fallbackColor": "var(--neutral-80)",
+                    "historicalMode": {
+                      "enabled": true,
+                      "endDate": {
+                        "$": [
+                          "ts",
+                          192,
+                          1738186350177
+                        ],
+                        "$ts": 1736902377000
+                      }
+                    },
+                    "legend": {
+                      "display": true,
+                      "icon": {
+                        "height": 24,
+                        "width": 24
+                      },
+                      "textStyle": {}
+                    },
+                    "minChartHeight": "20px",
+                    "timestampField": "t_stamp",
+                    "title": {
+                      "display": false,
+                      "text": "Condenser Pump",
+                      "textStyle": {}
+                    },
+                    "tooltipDateFormat": "MM/dd h:mm a",
+                    "valueField": "condenserState"
+                  },
+                  "path": "Exchange/Simple Rectangle Chart/Simple Rectangle Chart Detailed"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "PieChart"
+            },
+            "position": {
+              "basis": "150px",
+              "shrink": 0
+            },
+            "props": {
+              "colors": [
+                "#3366CC",
+                "#EC4B3D",
+                "#4FC86C",
+                "#00A9C6",
+                "#E69300"
+              ],
+              "data": [
+                {
+                  "count": 36,
+                  "flavor": "Pumpkin"
+                },
+                {
+                  "count": 17,
+                  "flavor": "Pecan"
+                },
+                {
+                  "count": 14,
+                  "flavor": "Apple"
+                },
+                {
+                  "count": 10,
+                  "flavor": "Sweet Potato"
+                },
+                {
+                  "count": 9,
+                  "flavor": "Chocolate"
+                }
+              ],
+              "showLabels": false,
+              "showLegend": false,
+              "style": {
+                "overflow": "hidden"
+              },
+              "valueFormat": {
+                "showPercentSymbol": false,
+                "showValueAsPercent": false
+              }
+            },
+            "type": "ia.chart.pie"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "padding": "10px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

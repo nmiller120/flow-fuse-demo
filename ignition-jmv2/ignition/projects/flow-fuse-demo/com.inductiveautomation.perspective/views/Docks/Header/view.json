@@ -1,0 +1,230 @@
+{
+  "custom": {
+    "breadcrumbs": [
+      "Indianapolis",
+      "New Instance"
+    ],
+    "path": "/site/Indianapolis/line/New%20Instance"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.breadcrumbs": {
+      "binding": {
+        "config": {
+          "struct": {
+            "path": "{view.custom.path}",
+            "tree": "{session.custom.NavTree}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\n#\tdef browse(items, path, trail):\n#\t\tfor elem in items or []:\n#\t\t\tlabel \u003d elem.get(\"label\") or {}\n#\t\t\ttext \u003d label.get(\"text\", \"\") if hasattr(label, \"get\") else label\n#\t\t\tcurrent \u003d trail + [text]\n#\t\t\tif path and elem.get(\"target\") \u003d\u003d path:\n#\t\t\t\treturn current\n#\t\t\tfound \u003d browse(elem.get(\"items\"), path, current)\n#\t\t\tif found:\n#\t\t\t\treturn found\n#\t\treturn []\n#\n#\treturn browse(value.get(\"tree\"), value.get(\"path\"), [])\n    def normalize_path(path):\n        return path.replace(\"%20\", \" \") if path else \"\"\n\n    def browse(items, path, trail):\n        for elem in items or []:\n            label \u003d elem.get(\"label\") or {}\n            text \u003d label.get(\"text\", \"\") if hasattr(label, \"get\") else label\n            current \u003d trail + [text]\n\n            if path and normalize_path(elem.get(\"target\")) \u003d\u003d path:\n                return current\n\n            found \u003d browse(elem.get(\"items\"), path, current)\n            if found:\n                return found\n\n        return []\n\n    return browse(value.get(\"tree\"), normalize_path(value.get(\"path\")), [])",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.path": {
+      "binding": {
+        "config": {
+          "path": "page.props.path"
+        },
+        "type": "property"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 80
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "id": "LeftNav",
+                "type": "toggle"
+              },
+              "scope": "C",
+              "type": "dock"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "basis": "32px",
+          "shrink": 0
+        },
+        "props": {
+          "image": {
+            "icon": {
+              "path": "material/menu"
+            }
+          },
+          "style": {
+            "classes": "TransparentButton",
+            "color": "white",
+            "height": "32px",
+            "margin": "5px"
+          },
+          "text": ""
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "color": "white",
+            "margin": "5px"
+          },
+          "text": "Enterprise"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.breadcrumbs"
+              },
+              "transforms": [
+                {
+                  "expression": "len({value}) \u003e 1",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "white",
+          "path": "material/chevron_right"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.breadcrumbs"
+              },
+              "transforms": [
+                {
+                  "expression": "len({value}) \u003e 1",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.breadcrumbs"
+              },
+              "transforms": [
+                {
+                  "code": "\tif len(value) \u003e 1:\n\t\treturn value[-2]\n\telse:\n\t\treturn \"\"",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "white",
+            "margin": "5px"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Icon_0"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "color": "white",
+          "path": "material/chevron_right"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Label_1"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.custom.breadcrumbs"
+              },
+              "transforms": [
+                {
+                  "code": "\treturn value[-1]",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "white",
+            "margin": "5px"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "style": {
+        "backgroundColor": "black",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

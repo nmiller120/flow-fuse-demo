@@ -1,0 +1,69 @@
+{
+  "pages": {
+    "/": {
+      "docks": {
+        "left": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "LeftNav",
+            "modal": true,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 350,
+            "viewParams": {},
+            "viewPath": "Docks/Left Nav"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "Enterprise Overview"
+    },
+    "/site/:site": {
+      "title": "",
+      "viewPath": "Site Overview"
+    },
+    "/site/:site/line/:line": {
+      "title": "",
+      "viewPath": "Line Overview"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "cover",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "LeftNav",
+        "modal": true,
+        "resizable": false,
+        "show": "onDemand",
+        "size": 350,
+        "viewParams": {},
+        "viewPath": "Docks/Left Nav"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 40,
+        "viewParams": {},
+        "viewPath": "Docks/Header"
+      }
+    ]
+  }
+}

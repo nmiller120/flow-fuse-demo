@@ -1,0 +1,9 @@
+{
+  "charset": "UTF_8",
+  "jsonPayload": true,
+  "numbersAsFloats": false,
+  "qos1": false,
+  "rootFolder": "UNS",
+  "subscription": "factory/#",
+  "writableTags": false
+}

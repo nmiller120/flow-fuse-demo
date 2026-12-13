@@ -1,0 +1,14 @@
+[
+  {
+    "dataType": "DataSet",
+    "name": "Consumptions",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  },
+  {
+    "dataType": "Document",
+    "name": "FinishedGoods",
+    "tagType": "AtomicTag",
+    "valueSource": "memory"
+  }
+]
