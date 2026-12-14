@@ -1,0 +1,320 @@
+[
+  {
+    "id": "69a376d127d1a8cf",
+    "type": "tab",
+    "label": "Indianapolis",
+    "disabled": false,
+    "info": "Simulates OEE on 4 Indianapolis lines and publishes each snapshot to Mosquitto."
+  },
+  {
+    "id": "94faa1a2221c853c",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 2 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "2f2742b653a7980a"
+      ]
+    ]
+  },
+  {
+    "id": "2f2742b653a7980a",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate Line 1 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 2;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 120,
+    "wires": [
+      [
+        "e35afb066b8d8132",
+        "2874b8ff9acb35f0"
+      ]
+    ]
+  },
+  {
+    "id": "e35afb066b8d8132",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish Line 1 OEE",
+    "topic": "Factory/Indianapolis/Line_1/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "2874b8ff9acb35f0",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "Line 1 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "5b24289deab76b34",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 3 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 260,
+    "wires": [
+      [
+        "798c4c1179174b92"
+      ]
+    ]
+  },
+  {
+    "id": "798c4c1179174b92",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate Line 2 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 3;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 260,
+    "wires": [
+      [
+        "cab31d8e2e349394",
+        "a977059e715596f5"
+      ]
+    ]
+  },
+  {
+    "id": "cab31d8e2e349394",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish Line 2 OEE",
+    "topic": "Factory/Indianapolis/Line_2/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "a977059e715596f5",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "Line 2 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "db4e66028f83ae86",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 4 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "4",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.4",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "f54c87cce116b803"
+      ]
+    ]
+  },
+  {
+    "id": "f54c87cce116b803",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate Line 3 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 400,
+    "wires": [
+      [
+        "11ccc3a2929b6477",
+        "deb97cc2c0533581"
+      ]
+    ]
+  },
+  {
+    "id": "11ccc3a2929b6477",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish Line 3 OEE",
+    "topic": "Factory/Indianapolis/Line_3/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "deb97cc2c0533581",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "Line 3 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "738d34acb1ad8bdb",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 5 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.6",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "f2a14d57fc3e9f7f"
+      ]
+    ]
+  },
+  {
+    "id": "f2a14d57fc3e9f7f",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate Line 4 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 5;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 540,
+    "wires": [
+      [
+        "1f68ae185d72e5ad",
+        "e5f712f524627e09"
+      ]
+    ]
+  },
+  {
+    "id": "1f68ae185d72e5ad",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish Line 4 OEE",
+    "topic": "Factory/Indianapolis/Line_4/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "e5f712f524627e09",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "Line 4 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "88cc02e3081c33bd",
+    "type": "mqtt-broker",
+    "name": "Atlas Mosquitto (Indianapolis)",
+    "broker": "192.168.1.156",
+    "port": "1883",
+    "clientid": "indianapolis-hosted-oee",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]
