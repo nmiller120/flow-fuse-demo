@@ -1,23 +1,21 @@
-# Local FlowFuse for the production-count demo
+# FlowFuse on Atlas
 
-This Compose project runs FlowFuse 3.3.2 with the LocalFS driver and a static reverse proxy. Start the production-count demo first so the `production-count-demo_default` Docker network exists.
+The LocalFS driver hosts Node-RED instances inside Forge. Open [FlowFuse](http://atlas.lan:3080) and use the team dashboard to create hosted instances. Atlas exposes ports 12080–12089 for instance editors.
 
-From this folder, with Docker Desktop running:
+Start the platform from this directory using the existing Compose project name. On an existing deployment, check the name with `docker compose ls` before starting to avoid creating a second set of volumes.
 
-```powershell
-docker compose -p flowfuse-local up -d --build
+```sh
+docker compose up -d --build
 ```
 
-Open [FlowFuse setup](http://forge.localhost:3080/setup) and create the local administrator. Community Edition can be set up without a license.
+FlowFuse uses its own internal management broker. For production telemetry, use the Mosquitto service in [Ignition](../ignition/compose.yaml) at `192.168.1.156:1883`. The demo listener permits anonymous access. Keep it on a trusted LAN.
 
-Create a FlowFuse team and application for the demo. In each Node-RED editor, select **Connect to FlowFuse** in the status bar and enter `http://forge.localhost:3080`. Sign in in the FlowFuse window, name the instance after its site, and choose the same team and application for all three.
+## Import a site
 
-| Site | Node-RED editor |
-| --- | --- |
-| Indianapolis | http://localhost:1880 |
-| Columbus | http://localhost:1881 |
-| Ann Arbor | http://localhost:1882 |
+In each hosted Node-RED editor, import the corresponding JSON file from [Node-RED-OEE-Varied](../Node-RED-OEE-Varied/) and deploy it once. Confirm that the MQTT nodes connect and publish under `Factory/<site>/Line_<n>/OEE`. The five files cover 20 lines. Compose does not load or mount these exports.
 
-The FlowFuse web port binds to Windows loopback. Its internal management broker is separate from the production Mosquitto broker on port 1883.
+To monitor the next ten OEE messages from this directory, run
 
-For normal stops and starts, use `docker compose stop` and `docker compose start` in the relevant project directory. Recreating a publisher container can remove the Remote Agent registration stored in its writable container filesystem. To remove the demo stacks, take down FlowFuse first because its proxy also uses the production demo's network.
+```sh
+(cd ../ignition && docker compose exec -T mosquitto mosquitto_sub -t 'Factory/+/+/OEE' -v -C 10)
+```

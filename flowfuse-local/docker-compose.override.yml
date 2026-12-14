@@ -13,10 +13,6 @@ services:
         aliases:
           - forge.localhost
           - mqtt.localhost
-      publishers:
-        aliases:
-          - forge.localhost
-          - mqtt.localhost
   broker:
     ports: !reset []
   forge:
@@ -24,8 +20,3 @@ services:
     build: .
     volumes: !override
       - flowfuse-persistent-storage:/opt/persistent-storage
-
-networks:
-  publishers:
-    external: true
-    name: production-count-demo_default
