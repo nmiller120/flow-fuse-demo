@@ -1,34 +1,83 @@
 {
-  "custom": {},
-  "params": {},
-  "props": {},
+  "custom": {
+    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis"
+  },
+  "params": {
+    "site": "Indianapolis"
+  },
+  "propConfig": {
+    "custom.tagpath": {
+      "binding": {
+        "config": {
+          "expression": "concat({session.custom.BrowseRoot}, \"/\", {view.params.site})\r\n"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.site": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1082,
+      "width": 1813
+    }
+  },
   "root": {
     "children": [
       {
         "meta": {
-          "name": "Label"
+          "name": "FlexRepeater"
         },
         "position": {
-          "basis": "32px"
+          "basis": "320px",
+          "grow": 1
         },
         "propConfig": {
-          "props.text": {
+          "props.instances": {
             "binding": {
               "config": {
-                "expression": "\"Site Overview: \" + {page.props.path}"
+                "path": "view.custom.tagpath"
               },
-              "type": "expr"
+              "transforms": [
+                {
+                  "code": "\tdef getElem(tagpath):\n\t\treturn {\n\t\t\t\"instanceStyle\": {\n\t\t\t\t\"classes\": \"\"\n\t\t\t},\n\t\t\t\"instancePosition\": {},\n\t\t\t\"tagpath\": tagpath\n\t\t}\n\tret \u003d []\n\tfor t in system.tag.browse(value):\n\t\t# return t.keys()\n\t\tret.append(getElem(t[\"fullPath\"]))\n\t\n\treturn ret",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
             }
           }
         },
-        "type": "ia.display.label"
+        "props": {
+          "alignContent": "center",
+          "alignItems": "flex-start",
+          "elementPosition": {
+            "basis": "500px",
+            "grow": 0
+          },
+          "elementStyle": {
+            "backgroundColor": "--neutral-20",
+            "borderRadius": "10px",
+            "height": "300px",
+            "margin": "10px"
+          },
+          "justify": "center",
+          "path": "Dashboards/Components/Line Status",
+          "useDefaultViewHeight": false,
+          "useDefaultViewWidth": false,
+          "wrap": "wrap"
+        },
+        "type": "ia.display.flex-repeater"
       }
     ],
     "meta": {
       "name": "root"
     },
     "props": {
-      "alignItems": "center",
       "direction": "column",
       "justify": "center"
     },

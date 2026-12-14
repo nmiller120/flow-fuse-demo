@@ -1,0 +1,125 @@
+{
+  "custom": {
+    "tags": {
+      "Availability": 88.52,
+      "Count": 6009,
+      "Downtime": 1624,
+      "OEE": 42.47,
+      "Performance": 49.87,
+      "Quality": 96.21,
+      "Rate": 45,
+      "Scrap": 237,
+      "Status": 1
+    }
+  },
+  "params": {
+    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/ASM-01"
+  },
+  "propConfig": {
+    "custom.tags": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagpath": "{view.params.tagpath}"
+          },
+          "tagPath": "{tagpath}/OEE.jsonValues"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 172,
+      "width": 653
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.tagpath}"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn \"{line}\".format( line \u003d value.rsplit(\"/\", 1)[-1])",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": ""
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.color": {
+                "binding": {
+                  "config": {
+                    "expression": "if({view.custom.tags.Status}\u003d1, \"green\", \"red\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "path": "material/brightness_1"
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "2em",
+          "grow": 1,
+          "shrink": 0
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "fontWeight": "bold",
+            "paddingLeft": "20px",
+            "paddingRight": "20px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

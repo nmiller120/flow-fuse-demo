@@ -1,0 +1,331 @@
+{
+  "custom": {
+    "data": {
+      "Bin": "IN-ASM-01",
+      "Line": "ASM-01",
+      "Lot": "IN-AMXMVTB2O",
+      "Quantity": 7,
+      "Site": "Indianapolis",
+      "StockCode": "WL-210",
+      "StockCodeDescription": "Welded bracket",
+      "Timestamp": "2026-12-14T06:19:08.545Z",
+      "TransactionId": "471ed6361c23e420-Consumption",
+      "TransactionType": "Consumption",
+      "UOM": "EA",
+      "WorkOrder": "WO-AMXMVTB2O"
+    },
+    "log": [
+      {
+        "Bin": "IN-ASM-01",
+        "Line": "ASM-01",
+        "Lot": "IN-AMXMVCL7Q",
+        "Quantity": 5,
+        "Site": "Indianapolis",
+        "StockCode": "WL-210",
+        "StockCodeDescription": "Welded bracket",
+        "Timestamp": "2026-12-14T06:05:38.534Z",
+        "TransactionId": "2c1d63840d0141f1-Consumption",
+        "TransactionType": "Consumption",
+        "UOM": "EA",
+        "WorkOrder": "WO-AMXMVCL7Q"
+      },
+      {
+        "Bin": "IN-ASM-01",
+        "Line": "ASM-01",
+        "Lot": "IN-AMXMVCL7Q",
+        "Quantity": 7,
+        "Site": "Indianapolis",
+        "StockCode": "WL-210",
+        "StockCodeDescription": "Welded bracket",
+        "Timestamp": "2026-12-14T06:05:53.535Z",
+        "TransactionId": "608ad00380cc7bed-Consumption",
+        "TransactionType": "Consumption",
+        "UOM": "EA",
+        "WorkOrder": "WO-AMXMVCL7Q"
+      },
+      {
+        "Bin": "IN-ASM-01",
+        "Line": "ASM-01",
+        "Lot": "IN-AMXMVCL7Q",
+        "Quantity": 7,
+        "Site": "Indianapolis",
+        "StockCode": "WL-210",
+        "StockCodeDescription": "Welded bracket",
+        "Timestamp": "2026-12-14T06:06:08.535Z",
+        "TransactionId": "97b888cea3c3939c-Consumption",
+        "TransactionType": "Consumption",
+        "UOM": "EA",
+        "WorkOrder": "WO-AMXMVCL7Q"
+      },
+      {
+        "Bin": "IN-ASM-01",
+        "Line": "ASM-01",
+        "Lot": "IN-AMXMVCL7Q",
+        "Quantity": 5,
+        "Site": "Indianapolis",
+        "StockCode": "WL-210",
+        "StockCodeDescription": "Welded bracket",
+        "Timestamp": "2026-12-14T06:06:23.535Z",
+        "TransactionId": "df9f1366ff570cf0-Consumption",
+        "TransactionType": "Consumption",
+        "UOM": "EA",
+        "WorkOrder": "WO-AMXMVCL7Q"
+      },
+      {
+        "Bin": "IN-ASM-01",
+        "Line": "ASM-01",
+        "Lot": "IN-AMXMVTB2O",
+        "Quantity": 7,
+        "Site": "Indianapolis",
+        "StockCode": "WL-210",
+        "StockCodeDescription": "Welded bracket",
+        "Timestamp": "2026-12-14T06:19:08.545Z",
+        "TransactionId": "471ed6361c23e420-Consumption",
+        "TransactionType": "Consumption",
+        "UOM": "EA",
+        "WorkOrder": "WO-AMXMVTB2O"
+      }
+    ],
+    "url": "/"
+  },
+  "params": {
+    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/ASM-01/Consumptions"
+  },
+  "propConfig": {
+    "custom.data": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "tagpath": "{view.params.tagpath}"
+          },
+          "tagPath": "{tagpath}.jsonValues"
+        },
+        "type": "tag"
+      },
+      "onChange": {
+        "enabled": null,
+        "script": "\t\n\twhile len(self.custom.log) \u003e\u003d 5:\n\t\tself.custom.log.pop(-1)\n\tself.custom.log.append(currentValue.value)\n"
+      },
+      "persistent": true
+    },
+    "custom.log": {
+      "persistent": true
+    },
+    "custom.url": {
+      "binding": {
+        "config": {
+          "path": "page.props.path"
+        },
+        "type": "property"
+      },
+      "onChange": {
+        "enabled": null,
+        "script": "\tself.getChild(\"root\").init()"
+      },
+      "persistent": true
+    },
+    "params.tagpath": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "basis": "400px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.custom.log"
+              },
+              "transforms": [
+                {
+                  "code": "\tvalue.sort(reverse \u003d True)\n\treturn value",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "columns": [
+            {
+              "dateFormat": "YYYY-MM-DD HH:mm:ss",
+              "field": "Timestamp",
+              "header": {
+                "justify": "center",
+                "title": "Timestamp"
+              },
+              "justify": "center",
+              "render": "date",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "Site",
+              "header": {
+                "justify": "center",
+                "title": "Site"
+              },
+              "justify": "center",
+              "visible": true
+            },
+            {
+              "field": "Line",
+              "header": {
+                "justify": "center",
+                "title": "Line"
+              },
+              "justify": "center",
+              "visible": true
+            },
+            {
+              "field": "TransactionType",
+              "header": {
+                "justify": "center",
+                "title": "Transaction Type"
+              },
+              "justify": "center",
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "StockCode",
+              "header": {
+                "justify": "center",
+                "title": "Stock Code"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "StockCodeDescription",
+              "header": {
+                "justify": "center",
+                "title": "Description"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "Quantity",
+              "header": {
+                "justify": "center",
+                "title": "Quantity"
+              },
+              "justify": "center",
+              "number": "number",
+              "numberFormat": "0,0.[###]",
+              "render": "number",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "UOM",
+              "header": {
+                "justify": "center",
+                "title": "UOM"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "Bin",
+              "header": {
+                "justify": "center",
+                "title": "Bin"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": false
+            },
+            {
+              "field": "Lot",
+              "header": {
+                "justify": "center",
+                "title": "Lot"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "WorkOrder",
+              "header": {
+                "justify": "center",
+                "title": "Work Order"
+              },
+              "justify": "center",
+              "resizable": true,
+              "sortable": true,
+              "visible": true
+            },
+            {
+              "field": "TransactionId",
+              "header": {
+                "justify": "center",
+                "title": "Transaction ID"
+              },
+              "justify": "center",
+              "visible": false
+            }
+          ],
+          "pager": {
+            "bottom": false
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\tself.init()"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "scripts": {
+      "customMethods": [
+        {
+          "name": "init",
+          "params": [],
+          "script": "\t# implement your method here\n\tret \u003d []\n\t# ret.append(self.view.custom.data)\n\tself.view.custom.log \u003d ret"
+        }
+      ],
+      "extensionFunctions": null,
+      "messageHandlers": []
+    },
+    "type": "ia.container.flex"
+  }
+}

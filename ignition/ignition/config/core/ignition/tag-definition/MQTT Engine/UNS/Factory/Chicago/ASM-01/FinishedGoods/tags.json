@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Bin",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Line",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Lot",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Quantity",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Site",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "StockCode",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "StockCodeDescription",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Timestamp",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "TransactionId",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "TransactionType",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "UOM",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "WorkOrder",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "String",
+      "enabled": true,
+      "readOnly": true
+    }
+  }
+]

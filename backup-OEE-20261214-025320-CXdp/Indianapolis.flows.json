@@ -1,0 +1,682 @@
+[
+  {
+    "id": "69a376d127d1a8cf",
+    "type": "tab",
+    "label": "Indianapolis",
+    "disabled": false,
+    "info": "Simulates OEE on 4 Indianapolis lines and publishes each snapshot to Mosquitto."
+  },
+  {
+    "id": "94faa1a2221c853c",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 2 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "2f2742b653a7980a"
+      ]
+    ]
+  },
+  {
+    "id": "2f2742b653a7980a",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate STP-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 2;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 120,
+    "wires": [
+      [
+        "e35afb066b8d8132",
+        "2874b8ff9acb35f0"
+      ]
+    ]
+  },
+  {
+    "id": "e35afb066b8d8132",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish STP-01 OEE",
+    "topic": "Factory/Indianapolis/STP-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "2874b8ff9acb35f0",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "STP-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "5b24289deab76b34",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 3 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 260,
+    "wires": [
+      [
+        "798c4c1179174b92"
+      ]
+    ]
+  },
+  {
+    "id": "798c4c1179174b92",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate WLD-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 3;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 260,
+    "wires": [
+      [
+        "cab31d8e2e349394",
+        "a977059e715596f5"
+      ]
+    ]
+  },
+  {
+    "id": "cab31d8e2e349394",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish WLD-01 OEE",
+    "topic": "Factory/Indianapolis/WLD-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "a977059e715596f5",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "WLD-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "db4e66028f83ae86",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 4 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "4",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.4",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "f54c87cce116b803"
+      ]
+    ]
+  },
+  {
+    "id": "f54c87cce116b803",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate ASM-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 400,
+    "wires": [
+      [
+        "11ccc3a2929b6477",
+        "deb97cc2c0533581"
+      ]
+    ]
+  },
+  {
+    "id": "11ccc3a2929b6477",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish ASM-01 OEE",
+    "topic": "Factory/Indianapolis/ASM-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "deb97cc2c0533581",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "ASM-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "738d34acb1ad8bdb",
+    "type": "inject",
+    "z": "69a376d127d1a8cf",
+    "name": "Every 5 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.6",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "f2a14d57fc3e9f7f"
+      ]
+    ]
+  },
+  {
+    "id": "f2a14d57fc3e9f7f",
+    "type": "function",
+    "z": "69a376d127d1a8cf",
+    "name": "Simulate PKG-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 5;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.12;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.08 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 390,
+    "y": 540,
+    "wires": [
+      [
+        "1f68ae185d72e5ad",
+        "e5f712f524627e09"
+      ]
+    ]
+  },
+  {
+    "id": "1f68ae185d72e5ad",
+    "type": "mqtt out",
+    "z": "69a376d127d1a8cf",
+    "name": "Publish PKG-01 OEE",
+    "topic": "Factory/Indianapolis/PKG-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "88cc02e3081c33bd",
+    "x": 680,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "e5f712f524627e09",
+    "type": "debug",
+    "z": "69a376d127d1a8cf",
+    "name": "PKG-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 660,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "88cc02e3081c33bd",
+    "type": "mqtt-broker",
+    "name": "Atlas Mosquitto (Indianapolis)",
+    "broker": "192.168.1.156",
+    "port": "1883",
+    "clientid": "indianapolis-hosted-oee",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "864eb0f230c29ca2",
+    "type": "tab",
+    "label": "Indianapolis | Materials",
+    "disabled": false,
+    "info": "Independent material simulation. Four issues per work order, followed by one receipt. Quantities are positive. Use TransactionType for direction and TransactionId for deduplication. Events are not retained. Deploy once per site."
+  },
+  {
+    "id": "23d0a85592b1eaed",
+    "type": "inject",
+    "z": "864eb0f230c29ca2",
+    "name": "STP-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 120,
+    "wires": [
+      [
+        "2fb2b9acd8da4b54"
+      ]
+    ]
+  },
+  {
+    "id": "2fb2b9acd8da4b54",
+    "type": "function",
+    "z": "864eb0f230c29ca2",
+    "name": "STP-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"STP-01\",\n    \"input\": [\n        \"RM-101\",\n        \"Steel blank\"\n    ],\n    \"output\": [\n        \"ST-110\",\n        \"Stamped bracket\"\n    ],\n    \"source\": \"IN-STP-01\",\n    \"destination\": \"OUT-STP-01\",\n    \"units\": 10\n};\nconst now = new Date();\nconst day = now.toISOString().slice(0,10).replace(/-/g, \"\");\nconst key = day + \"-\" + cfg.line + \"-\" + msg._msgid;\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Indianapolis\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "5dd4ad7e3e970e04"
+      ],
+      [
+        "eb9eea0998ccdf32"
+      ]
+    ]
+  },
+  {
+    "id": "5dd4ad7e3e970e04",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "STP-01 consumption",
+    "topic": "Factory/Indianapolis/STP-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 90,
+    "wires": []
+  },
+  {
+    "id": "eb9eea0998ccdf32",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "STP-01 receipt",
+    "topic": "Factory/Indianapolis/STP-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 150,
+    "wires": []
+  },
+  {
+    "id": "45af089e4e60c6e5",
+    "type": "inject",
+    "z": "864eb0f230c29ca2",
+    "name": "WLD-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "5",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 280,
+    "wires": [
+      [
+        "5903c700890082b4"
+      ]
+    ]
+  },
+  {
+    "id": "5903c700890082b4",
+    "type": "function",
+    "z": "864eb0f230c29ca2",
+    "name": "WLD-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"WLD-01\",\n    \"input\": [\n        \"ST-110\",\n        \"Stamped bracket\"\n    ],\n    \"output\": [\n        \"WL-210\",\n        \"Welded bracket\"\n    ],\n    \"source\": \"IN-WLD-01\",\n    \"destination\": \"OUT-WLD-01\",\n    \"units\": 7\n};\nconst now = new Date();\nconst day = now.toISOString().slice(0,10).replace(/-/g, \"\");\nconst key = day + \"-\" + cfg.line + \"-\" + msg._msgid;\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Indianapolis\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 420,
+    "y": 280,
+    "wires": [
+      [
+        "993132b8559a94a3"
+      ],
+      [
+        "c9347ed42937b480"
+      ]
+    ]
+  },
+  {
+    "id": "993132b8559a94a3",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "WLD-01 consumption",
+    "topic": "Factory/Indianapolis/WLD-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 250,
+    "wires": []
+  },
+  {
+    "id": "c9347ed42937b480",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "WLD-01 receipt",
+    "topic": "Factory/Indianapolis/WLD-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 310,
+    "wires": []
+  },
+  {
+    "id": "efeaacb511c7406d",
+    "type": "inject",
+    "z": "864eb0f230c29ca2",
+    "name": "ASM-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "8",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 440,
+    "wires": [
+      [
+        "fea99f2c583c8066"
+      ]
+    ]
+  },
+  {
+    "id": "fea99f2c583c8066",
+    "type": "function",
+    "z": "864eb0f230c29ca2",
+    "name": "ASM-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"ASM-01\",\n    \"input\": [\n        \"WL-210\",\n        \"Welded bracket\"\n    ],\n    \"output\": [\n        \"AS-310\",\n        \"Mount assembly\"\n    ],\n    \"source\": \"IN-ASM-01\",\n    \"destination\": \"OUT-ASM-01\",\n    \"units\": 5\n};\nconst now = new Date();\nconst day = now.toISOString().slice(0,10).replace(/-/g, \"\");\nconst key = day + \"-\" + cfg.line + \"-\" + msg._msgid;\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Indianapolis\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 420,
+    "y": 440,
+    "wires": [
+      [
+        "7e21b5d554a8d232"
+      ],
+      [
+        "499190a88c1cbf56"
+      ]
+    ]
+  },
+  {
+    "id": "7e21b5d554a8d232",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "ASM-01 consumption",
+    "topic": "Factory/Indianapolis/ASM-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 410,
+    "wires": []
+  },
+  {
+    "id": "499190a88c1cbf56",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "ASM-01 receipt",
+    "topic": "Factory/Indianapolis/ASM-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 470,
+    "wires": []
+  },
+  {
+    "id": "623023c353bd5bd7",
+    "type": "inject",
+    "z": "864eb0f230c29ca2",
+    "name": "PKG-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "11",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 600,
+    "wires": [
+      [
+        "0b8f20faf02f20f5"
+      ]
+    ]
+  },
+  {
+    "id": "0b8f20faf02f20f5",
+    "type": "function",
+    "z": "864eb0f230c29ca2",
+    "name": "PKG-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"PKG-01\",\n    \"input\": [\n        \"AS-310\",\n        \"Mount assembly\"\n    ],\n    \"output\": [\n        \"FG-410\",\n        \"Boxed mount assembly\"\n    ],\n    \"source\": \"IN-PKG-01\",\n    \"destination\": \"OUT-PKG-01\",\n    \"units\": 4\n};\nconst now = new Date();\nconst day = now.toISOString().slice(0,10).replace(/-/g, \"\");\nconst key = day + \"-\" + cfg.line + \"-\" + msg._msgid;\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Indianapolis\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 420,
+    "y": 600,
+    "wires": [
+      [
+        "aef65e0fc14a6957"
+      ],
+      [
+        "698480b23e99c6b5"
+      ]
+    ]
+  },
+  {
+    "id": "aef65e0fc14a6957",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "PKG-01 consumption",
+    "topic": "Factory/Indianapolis/PKG-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 570,
+    "wires": []
+  },
+  {
+    "id": "698480b23e99c6b5",
+    "type": "mqtt out",
+    "z": "864eb0f230c29ca2",
+    "name": "PKG-01 receipt",
+    "topic": "Factory/Indianapolis/PKG-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bf6b86975553fc18",
+    "x": 740,
+    "y": 630,
+    "wires": []
+  },
+  {
+    "id": "bf6b86975553fc18",
+    "type": "mqtt-broker",
+    "name": "Atlas Mosquitto (Indy materials)",
+    "broker": "192.168.1.156",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]

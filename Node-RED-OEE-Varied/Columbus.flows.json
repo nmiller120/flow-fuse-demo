@@ -2,435 +2,9 @@
   {
     "id": "bbb8a517846402a5",
     "type": "tab",
-    "label": "Columbus",
+    "label": "Columbus | OEE & Materials",
     "disabled": false,
-    "info": "Simulates OEE on 6 Columbus lines and publishes each snapshot to Mosquitto."
-  },
-  {
-    "id": "da79028d744f2536",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 2 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "2",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "1",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 120,
-    "wires": [
-      [
-        "324f987df62d28e2"
-      ]
-    ]
-  },
-  {
-    "id": "324f987df62d28e2",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate MCH-01 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 2;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 120,
-    "wires": [
-      [
-        "77723ab8aa3d8cc6",
-        "615d7a125d4d1e9b"
-      ]
-    ]
-  },
-  {
-    "id": "77723ab8aa3d8cc6",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish MCH-01 OEE",
-    "topic": "Factory/Columbus/MCH-01/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 100,
-    "wires": []
-  },
-  {
-    "id": "615d7a125d4d1e9b",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "MCH-01 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 160,
-    "wires": []
-  },
-  {
-    "id": "1fbbe93baf1b52fd",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 3 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "3",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "1.2",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 260,
-    "wires": [
-      [
-        "98513702458a8e9a"
-      ]
-    ]
-  },
-  {
-    "id": "98513702458a8e9a",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate MCH-02 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 3;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 260,
-    "wires": [
-      [
-        "21ddc1a43a47ae4b",
-        "bc6e9eb8fd4b9b24"
-      ]
-    ]
-  },
-  {
-    "id": "21ddc1a43a47ae4b",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish MCH-02 OEE",
-    "topic": "Factory/Columbus/MCH-02/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 240,
-    "wires": []
-  },
-  {
-    "id": "bc6e9eb8fd4b9b24",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "MCH-02 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 300,
-    "wires": []
-  },
-  {
-    "id": "5747cb23530fa712",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 4 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "4",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "1.4",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 400,
-    "wires": [
-      [
-        "6d66a093bfb6914d"
-      ]
-    ]
-  },
-  {
-    "id": "6d66a093bfb6914d",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate WLD-01 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 400,
-    "wires": [
-      [
-        "ebdb0496414d73c1",
-        "e0cca2604c7a7761"
-      ]
-    ]
-  },
-  {
-    "id": "ebdb0496414d73c1",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish WLD-01 OEE",
-    "topic": "Factory/Columbus/WLD-01/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 380,
-    "wires": []
-  },
-  {
-    "id": "e0cca2604c7a7761",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "WLD-01 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 440,
-    "wires": []
-  },
-  {
-    "id": "28eabfd0abfd4d8b",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 4 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "4",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "1.6",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 540,
-    "wires": [
-      [
-        "6614b7677c15545a"
-      ]
-    ]
-  },
-  {
-    "id": "6614b7677c15545a",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate ASM-01 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 540,
-    "wires": [
-      [
-        "a7ac0776e50c0896",
-        "567c0c994a112bbd"
-      ]
-    ]
-  },
-  {
-    "id": "a7ac0776e50c0896",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish ASM-01 OEE",
-    "topic": "Factory/Columbus/ASM-01/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 520,
-    "wires": []
-  },
-  {
-    "id": "567c0c994a112bbd",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "ASM-01 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 580,
-    "wires": []
-  },
-  {
-    "id": "2c36850f731d0a38",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 5 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "5",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "1.8",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 680,
-    "wires": [
-      [
-        "a35a6b2c79f07f14"
-      ]
-    ]
-  },
-  {
-    "id": "a35a6b2c79f07f14",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate ASM-02 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 5;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 680,
-    "wires": [
-      [
-        "5db1538ec813f4e7",
-        "f4b03e2229418b80"
-      ]
-    ]
-  },
-  {
-    "id": "5db1538ec813f4e7",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish ASM-02 OEE",
-    "topic": "Factory/Columbus/ASM-02/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 660,
-    "wires": []
-  },
-  {
-    "id": "f4b03e2229418b80",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "ASM-02 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 720,
-    "wires": []
-  },
-  {
-    "id": "ee4c708ebfc6e022",
-    "type": "inject",
-    "z": "bbb8a517846402a5",
-    "name": "Every 6 seconds",
-    "props": [
-      {
-        "p": "payload"
-      }
-    ],
-    "repeat": "6",
-    "crontab": "",
-    "once": true,
-    "onceDelay": "2",
-    "payload": "",
-    "payloadType": "date",
-    "x": 150,
-    "y": 820,
-    "wires": [
-      [
-        "a9dfb639c69879aa"
-      ]
-    ]
-  },
-  {
-    "id": "a9dfb639c69879aa",
-    "type": "function",
-    "z": "bbb8a517846402a5",
-    "name": "Simulate PKG-01 OEE",
-    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 6;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
-    "outputs": 1,
-    "x": 390,
-    "y": 820,
-    "wires": [
-      [
-        "407d366a6fe3551f",
-        "5d2cb6458446b804"
-      ]
-    ]
-  },
-  {
-    "id": "407d366a6fe3551f",
-    "type": "mqtt out",
-    "z": "bbb8a517846402a5",
-    "name": "Publish PKG-01 OEE",
-    "topic": "Factory/Columbus/PKG-01/OEE",
-    "qos": "1",
-    "retain": "true",
-    "respTopic": "",
-    "contentType": "",
-    "userProps": "",
-    "correl": "",
-    "expiry": "",
-    "broker": "ef7a1fcb2b54d1fa",
-    "x": 680,
-    "y": 800,
-    "wires": []
-  },
-  {
-    "id": "5d2cb6458446b804",
-    "type": "debug",
-    "z": "bbb8a517846402a5",
-    "name": "PKG-01 reading",
-    "active": true,
-    "tosidebar": true,
-    "complete": "payload",
-    "targetType": "msg",
-    "x": 660,
-    "y": 860,
-    "wires": []
+    "info": "OEE and independent material transactions. Four consumptions per receipt."
   },
   {
     "id": "ef7a1fcb2b54d1fa",
@@ -458,5 +32,977 @@
     "willMsg": {},
     "userProps": "",
     "sessionExpiry": ""
+  },
+  {
+    "type": "comment",
+    "id": "3f78d548942d95ec",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01",
+    "x": 110,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "da79028d744f2536",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 2 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "324f987df62d28e2"
+      ]
+    ]
+  },
+  {
+    "id": "324f987df62d28e2",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate MCH-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 2;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 100,
+    "wires": [
+      [
+        "77723ab8aa3d8cc6",
+        "615d7a125d4d1e9b"
+      ]
+    ]
+  },
+  {
+    "id": "77723ab8aa3d8cc6",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish MCH-01 OEE",
+    "topic": "Factory/Columbus/MCH-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 70,
+    "wires": []
+  },
+  {
+    "id": "615d7a125d4d1e9b",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "99f8cca6297d4295",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "4ce8c82f28398476"
+      ]
+    ]
+  },
+  {
+    "id": "4ce8c82f28398476",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"MCH-01\",\n    \"input\": [\n        \"RM-101\",\n        \"Steel blank\"\n    ],\n    \"output\": [\n        \"MC-120\",\n        \"Machined bracket\"\n    ],\n    \"source\": \"IN-MCH-01\",\n    \"destination\": \"OUT-MCH-01\",\n    \"units\": 9\n};\nconst now = new Date();\nconst key = \"I\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 220,
+    "wires": [
+      [
+        "ae39e2d5a804800f"
+      ],
+      [
+        "cd1e5f45b71c6f94"
+      ]
+    ]
+  },
+  {
+    "id": "ae39e2d5a804800f",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01 consumption",
+    "topic": "Factory/Columbus/MCH-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 190,
+    "wires": []
+  },
+  {
+    "id": "cd1e5f45b71c6f94",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-01 receipt",
+    "topic": "Factory/Columbus/MCH-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 250,
+    "wires": []
+  },
+  {
+    "type": "comment",
+    "id": "e44d45af80d1d26d",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02",
+    "x": 110,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "1fbbe93baf1b52fd",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 3 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 400,
+    "wires": [
+      [
+        "98513702458a8e9a"
+      ]
+    ]
+  },
+  {
+    "id": "98513702458a8e9a",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate MCH-02 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 3;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 400,
+    "wires": [
+      [
+        "21ddc1a43a47ae4b",
+        "bc6e9eb8fd4b9b24"
+      ]
+    ]
+  },
+  {
+    "id": "21ddc1a43a47ae4b",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish MCH-02 OEE",
+    "topic": "Factory/Columbus/MCH-02/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 370,
+    "wires": []
+  },
+  {
+    "id": "bc6e9eb8fd4b9b24",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 430,
+    "wires": []
+  },
+  {
+    "id": "a29dc2faae5ac270",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "4",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 520,
+    "wires": [
+      [
+        "29ac079a4a863e11"
+      ]
+    ]
+  },
+  {
+    "id": "29ac079a4a863e11",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02 material transactions",
+    "func": "const cfg = {\n    \"line\": \"MCH-02\",\n    \"input\": [\n        \"RM-101\",\n        \"Steel blank\"\n    ],\n    \"output\": [\n        \"MC-120\",\n        \"Machined bracket\"\n    ],\n    \"source\": \"IN-MCH-02\",\n    \"destination\": \"OUT-MCH-02\",\n    \"units\": 9\n};\nconst now = new Date();\nconst key = \"J\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 520,
+    "wires": [
+      [
+        "1c14de3c92f680cb"
+      ],
+      [
+        "65c816ed60a78966"
+      ]
+    ]
+  },
+  {
+    "id": "1c14de3c92f680cb",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02 consumption",
+    "topic": "Factory/Columbus/MCH-02/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 490,
+    "wires": []
+  },
+  {
+    "id": "65c816ed60a78966",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "MCH-02 receipt",
+    "topic": "Factory/Columbus/MCH-02/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 550,
+    "wires": []
+  },
+  {
+    "type": "comment",
+    "id": "f6a17ee4b87c04a8",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01",
+    "x": 110,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "5747cb23530fa712",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 4 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "4",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.4",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 700,
+    "wires": [
+      [
+        "6d66a093bfb6914d"
+      ]
+    ]
+  },
+  {
+    "id": "6d66a093bfb6914d",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate WLD-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 700,
+    "wires": [
+      [
+        "ebdb0496414d73c1",
+        "e0cca2604c7a7761"
+      ]
+    ]
+  },
+  {
+    "id": "ebdb0496414d73c1",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish WLD-01 OEE",
+    "topic": "Factory/Columbus/WLD-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 670,
+    "wires": []
+  },
+  {
+    "id": "e0cca2604c7a7761",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 730,
+    "wires": []
+  },
+  {
+    "id": "dcc64c2ad50214bb",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "6",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 820,
+    "wires": [
+      [
+        "8eb879fd667a088d"
+      ]
+    ]
+  },
+  {
+    "id": "8eb879fd667a088d",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"WLD-01\",\n    \"input\": [\n        \"MC-120\",\n        \"Machined bracket\"\n    ],\n    \"output\": [\n        \"WL-210\",\n        \"Welded bracket\"\n    ],\n    \"source\": \"IN-WLD-01\",\n    \"destination\": \"OUT-WLD-01\",\n    \"units\": 7\n};\nconst now = new Date();\nconst key = \"K\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 820,
+    "wires": [
+      [
+        "29705f0d659017f4"
+      ],
+      [
+        "86c81f9addf50c2d"
+      ]
+    ]
+  },
+  {
+    "id": "29705f0d659017f4",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01 consumption",
+    "topic": "Factory/Columbus/WLD-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 790,
+    "wires": []
+  },
+  {
+    "id": "86c81f9addf50c2d",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "WLD-01 receipt",
+    "topic": "Factory/Columbus/WLD-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 850,
+    "wires": []
+  },
+  {
+    "type": "comment",
+    "id": "dff34ce31c581c49",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01",
+    "x": 110,
+    "y": 940,
+    "wires": []
+  },
+  {
+    "id": "28eabfd0abfd4d8b",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 4 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "4",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.6",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1000,
+    "wires": [
+      [
+        "6614b7677c15545a"
+      ]
+    ]
+  },
+  {
+    "id": "6614b7677c15545a",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate ASM-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 4;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 1000,
+    "wires": [
+      [
+        "a7ac0776e50c0896",
+        "567c0c994a112bbd"
+      ]
+    ]
+  },
+  {
+    "id": "a7ac0776e50c0896",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish ASM-01 OEE",
+    "topic": "Factory/Columbus/ASM-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 970,
+    "wires": []
+  },
+  {
+    "id": "567c0c994a112bbd",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 1030,
+    "wires": []
+  },
+  {
+    "id": "5308c55192549f34",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "8",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1120,
+    "wires": [
+      [
+        "bdd0670ae2014080"
+      ]
+    ]
+  },
+  {
+    "id": "bdd0670ae2014080",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"ASM-01\",\n    \"input\": [\n        \"WL-210\",\n        \"Welded bracket\"\n    ],\n    \"output\": [\n        \"AS-310\",\n        \"Mount assembly\"\n    ],\n    \"source\": \"IN-ASM-01\",\n    \"destination\": \"OUT-ASM-01\",\n    \"units\": 5\n};\nconst now = new Date();\nconst key = \"L\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 1120,
+    "wires": [
+      [
+        "51a1d86f773c4032"
+      ],
+      [
+        "e89f4d6bce59ff32"
+      ]
+    ]
+  },
+  {
+    "id": "51a1d86f773c4032",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01 consumption",
+    "topic": "Factory/Columbus/ASM-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1090,
+    "wires": []
+  },
+  {
+    "id": "e89f4d6bce59ff32",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-01 receipt",
+    "topic": "Factory/Columbus/ASM-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1150,
+    "wires": []
+  },
+  {
+    "type": "comment",
+    "id": "44d5dbc659cfbfda",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02",
+    "x": 110,
+    "y": 1240,
+    "wires": []
+  },
+  {
+    "id": "2c36850f731d0a38",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 5 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1.8",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1300,
+    "wires": [
+      [
+        "a35a6b2c79f07f14"
+      ]
+    ]
+  },
+  {
+    "id": "a35a6b2c79f07f14",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate ASM-02 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 5;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 1300,
+    "wires": [
+      [
+        "5db1538ec813f4e7",
+        "f4b03e2229418b80"
+      ]
+    ]
+  },
+  {
+    "id": "5db1538ec813f4e7",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish ASM-02 OEE",
+    "topic": "Factory/Columbus/ASM-02/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1270,
+    "wires": []
+  },
+  {
+    "id": "f4b03e2229418b80",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 1330,
+    "wires": []
+  },
+  {
+    "id": "6b33681004f1be34",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "10",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1420,
+    "wires": [
+      [
+        "05f7fa73ebf90583"
+      ]
+    ]
+  },
+  {
+    "id": "05f7fa73ebf90583",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02 material transactions",
+    "func": "const cfg = {\n    \"line\": \"ASM-02\",\n    \"input\": [\n        \"WL-210\",\n        \"Welded bracket\"\n    ],\n    \"output\": [\n        \"AS-310\",\n        \"Mount assembly\"\n    ],\n    \"source\": \"IN-ASM-02\",\n    \"destination\": \"OUT-ASM-02\",\n    \"units\": 5\n};\nconst now = new Date();\nconst key = \"M\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 1420,
+    "wires": [
+      [
+        "c23ac14ec8555d4c"
+      ],
+      [
+        "11b6ca161d86f0fa"
+      ]
+    ]
+  },
+  {
+    "id": "c23ac14ec8555d4c",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02 consumption",
+    "topic": "Factory/Columbus/ASM-02/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1390,
+    "wires": []
+  },
+  {
+    "id": "11b6ca161d86f0fa",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "ASM-02 receipt",
+    "topic": "Factory/Columbus/ASM-02/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1450,
+    "wires": []
+  },
+  {
+    "type": "comment",
+    "id": "8bfbd1152c343c0e",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01",
+    "x": 110,
+    "y": 1540,
+    "wires": []
+  },
+  {
+    "id": "ee4c708ebfc6e022",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "Every 6 seconds",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "6",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1600,
+    "wires": [
+      [
+        "a9dfb639c69879aa"
+      ]
+    ]
+  },
+  {
+    "id": "a9dfb639c69879aa",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "Simulate PKG-01 OEE",
+    "func": "// Rate is good units per minute. Downtime is cumulative seconds.\nconst intervalSeconds = 6;\nconst idealUnitsPerInterval = 4;\nconst running = Math.random() >= 0.1;\nconst produced = running ? 1 + Math.floor(Math.random() * 3) : 0;\nconst rejected = produced > 0 && Math.random() < 0.07 ? 1 : 0;\nconst good = produced - rejected;\n\nconst totals = context.get(\"totals\") || {\n    elapsed: 0, runtime: 0, produced: 0, scrap: 0\n};\ntotals.elapsed += intervalSeconds;\ntotals.runtime += running ? intervalSeconds : 0;\ntotals.produced += produced;\ntotals.scrap += rejected;\ncontext.set(\"totals\", totals);\n\nconst availability = totals.runtime / totals.elapsed;\nconst performance = totals.runtime\n    ? totals.produced / (totals.runtime / intervalSeconds * idealUnitsPerInterval)\n    : 0;\nconst quality = totals.produced ? (totals.produced - totals.scrap) / totals.produced : 0;\nconst round = value => Number(value.toFixed(2));\n\nmsg.payload = {\n    Rate: round(good * 60 / intervalSeconds),\n    Availability: round(availability * 100),\n    Quality: round(quality * 100),\n    Status: running ? 1 : 0,\n    Performance: round(performance * 100),\n    Scrap: totals.scrap,\n    OEE: round(availability * performance * quality * 100),\n    Count: totals.produced - totals.scrap,\n    Downtime: totals.elapsed - totals.runtime\n};\nreturn msg;",
+    "outputs": 1,
+    "x": 430,
+    "y": 1600,
+    "wires": [
+      [
+        "407d366a6fe3551f",
+        "5d2cb6458446b804"
+      ]
+    ]
+  },
+  {
+    "id": "407d366a6fe3551f",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "Publish PKG-01 OEE",
+    "topic": "Factory/Columbus/PKG-01/OEE",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1570,
+    "wires": []
+  },
+  {
+    "id": "5d2cb6458446b804",
+    "type": "debug",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01 reading",
+    "active": true,
+    "tosidebar": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 760,
+    "y": 1630,
+    "wires": []
+  },
+  {
+    "id": "518013d007bd9cde",
+    "type": "inject",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01 / 15 sec",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "15",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "12",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1720,
+    "wires": [
+      [
+        "52479c48cd9c3fa4"
+      ]
+    ]
+  },
+  {
+    "id": "52479c48cd9c3fa4",
+    "type": "function",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01 material transactions",
+    "func": "const cfg = {\n    \"line\": \"PKG-01\",\n    \"input\": [\n        \"AS-310\",\n        \"Mount assembly\"\n    ],\n    \"output\": [\n        \"FG-410\",\n        \"Boxed mount assembly\"\n    ],\n    \"source\": \"IN-PKG-01\",\n    \"destination\": \"OUT-PKG-01\",\n    \"units\": 4\n};\nconst now = new Date();\nconst key = \"N\" + now.getTime().toString(36).toUpperCase();\nconst batch = context.get(\"batch\") || { id: key, count: 0, total: 0 };\nconst quantity = cfg.units + Math.floor(Math.random() * 3);\nbatch.count++;\nbatch.total += quantity;\n\nfunction event(type, stock, qty, bin, lot) {\n    return { payload: {\n        TransactionId: msg._msgid + \"-\" + type,\n        TransactionType: type,\n        Timestamp: now.toISOString(),\n        Site: \"Columbus\",\n        Line: cfg.line,\n        WorkOrder: \"WO-\" + batch.id,\n        StockCode: stock[0],\n        StockCodeDescription: stock[1],\n        Quantity: qty,\n        UOM: \"EA\",\n        Bin: bin,\n        Lot: lot\n    }};\n}\n\nconst consumption = event(\"Consumption\", cfg.input, quantity, cfg.source, \"IN-\" + batch.id);\nconst complete = batch.count === 4;\nconst receipt = complete\n    ? event(\"FinishedGoodReceipt\", cfg.output, batch.total, cfg.destination, \"FG-\" + batch.id)\n    : null;\ncontext.set(\"batch\", complete ? null : batch);\nreturn [consumption, receipt];",
+    "outputs": 2,
+    "outputLabels": [
+      "Consumption",
+      "Finished good receipt"
+    ],
+    "x": 430,
+    "y": 1720,
+    "wires": [
+      [
+        "28d1ca2210474fbf"
+      ],
+      [
+        "86739044d9bdb9f7"
+      ]
+    ]
+  },
+  {
+    "id": "28d1ca2210474fbf",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01 consumption",
+    "topic": "Factory/Columbus/PKG-01/Consumptions",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1690,
+    "wires": []
+  },
+  {
+    "id": "86739044d9bdb9f7",
+    "type": "mqtt out",
+    "z": "bbb8a517846402a5",
+    "name": "PKG-01 receipt",
+    "topic": "Factory/Columbus/PKG-01/FinishedGoods",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ef7a1fcb2b54d1fa",
+    "x": 760,
+    "y": 1750,
+    "wires": []
   }
 ]

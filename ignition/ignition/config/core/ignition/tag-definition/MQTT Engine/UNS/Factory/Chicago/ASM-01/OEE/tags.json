@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Availability",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Float8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Count",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Downtime",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "OEE",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Float8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Performance",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Quality",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Float8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Rate",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Scrap",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  },
+  {
+    "name": "Status",
+    "tagType": "AtomicTag",
+    "usr": {
+      "dataType": "Int8",
+      "enabled": true,
+      "readOnly": true
+    }
+  }
+]

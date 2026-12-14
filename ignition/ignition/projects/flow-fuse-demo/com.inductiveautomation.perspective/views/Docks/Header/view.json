@@ -1,10 +1,9 @@
 {
   "custom": {
     "breadcrumbs": [
-      "Indianapolis",
-      "New Instance"
+      "Home"
     ],
-    "path": "/site/Indianapolis/line/New%20Instance"
+    "path": "/"
   },
   "params": {},
   "propConfig": {
@@ -81,6 +80,17 @@
         "type": "ia.input.button"
       },
       {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(\"/\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
         "meta": {
           "name": "Label"
         },

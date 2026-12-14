@@ -77,7 +77,7 @@
         },
         "props": {
           "background": {
-            "opacity": 0,
+            "color": "#FFFFFF00",
             "render": "color"
           },
           "dataSources": {},
@@ -545,6 +545,7 @@
         },
         "position": {
           "basis": "285px",
+          "display": false,
           "grow": 1
         },
         "propConfig": {
@@ -1028,9 +1029,8 @@
     "props": {
       "direction": "column",
       "style": {
-        "backgroundColor": "#19222D",
         "boxSizing": "border-box",
-        "padding": "12px 16px"
+        "overflow": "visible"
       }
     },
     "type": "ia.container.flex"
