@@ -6,7 +6,7 @@ configs:
       port: 3000
       host: 0.0.0.0
       domain: ${DOMAIN:?error}
-      base_url: http://forge.localhost:3080
+      base_url: http://atlas.lan:3080
       api_url: http://forge:3000
       create_admin: ${CREATE_ADMIN:-false}
       db:
@@ -564,6 +564,8 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    ports:
+      - "192.168.1.156:12080-12089:12080-12089/tcp"
 
   file-server:
     image: "flowfuse/file-server:3.3.2"

@@ -32,6 +32,39 @@
               "component": {
                 "onActionPerformed": {
                   "config": {
+                    "script": "\tself.session.refreshBinding(\"custom.NavTree\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Button"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "path": "material/refresh"
+                }
+              },
+              "style": {
+                "classes": "TransparentButton",
+                "color": "--nuetral-10",
+                "margin": "2px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
                     "id": "LeftNav",
                     "type": "close"
                   },
@@ -41,7 +74,7 @@
               }
             },
             "meta": {
-              "name": "Button"
+              "name": "Button_0"
             },
             "position": {
               "basis": "80px"
@@ -49,7 +82,8 @@
             "props": {
               "style": {
                 "classes": "TransparentButton",
-                "color": "--nuetral-10"
+                "color": "--nuetral-10",
+                "margin": "2px"
               },
               "text": "Close"
             },

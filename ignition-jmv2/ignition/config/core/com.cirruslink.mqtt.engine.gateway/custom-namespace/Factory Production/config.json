@@ -4,6 +4,6 @@
   "numbersAsFloats": false,
   "qos1": false,
   "rootFolder": "UNS",
-  "subscription": "factory/#",
+  "subscription": "Factory/#",
   "writableTags": false
 }

@@ -1,6 +1,6 @@
 {
   "custom": {
-    "tagpath": "[Enterprise]Factory/Indianapolis/Line_1"
+    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/Line_1"
   },
   "params": {
     "line": "Line_1",
@@ -10,7 +10,7 @@
     "custom.tagpath": {
       "binding": {
         "config": {
-          "expression": "concat(\"[Enterprise]Factory/\", {view.params.site}, \"/\", {view.params.line})\r\n"
+          "expression": "concat({session.custom.BrowseRoot}, \"/\", {view.params.site}, \"/\", {view.params.line})\r\n"
         },
         "type": "expr"
       },

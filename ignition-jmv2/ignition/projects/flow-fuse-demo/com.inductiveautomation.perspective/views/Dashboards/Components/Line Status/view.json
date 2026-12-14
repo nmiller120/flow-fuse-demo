@@ -1,23 +1,21 @@
 {
   "custom": {
     "tags": {
-      "Consumptions": null,
-      "Finished Goods": null,
       "OEE": {
-        "Availability": null,
-        "Count": null,
-        "Downtime": null,
-        "OEE": null,
-        "Performance": null,
-        "Quality": null,
-        "Rate": null,
-        "Scrap": null,
-        "Status": null
+        "Availability": 87.32,
+        "Count": 1593,
+        "Downtime": 246,
+        "OEE": 41.06,
+        "Performance": 49.06,
+        "Quality": 95.85,
+        "Rate": 60,
+        "Scrap": 69,
+        "Status": 1
       }
     }
   },
   "params": {
-    "tagpath": "[Enterprise]Factory/Indianapolis/New Instance"
+    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/Line_1"
   },
   "propConfig": {
     "custom.tags": {
