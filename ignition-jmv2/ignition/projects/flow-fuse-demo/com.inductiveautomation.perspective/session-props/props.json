@@ -1,10 +1,12 @@
 {
-  "custom": {},
+  "custom": {
+    "BrowseRoot": "[MQTT Engine]UNS/Factory"
+  },
   "propConfig": {
     "custom.NavTree": {
       "binding": {
         "config": {
-          "expression": "runScript(\"uns_menu.build_items\", 15000)"
+          "expression": "runScript(\"uns_menu.build_items\", 15000, {this.custom.BrowseRoot})"
         },
         "type": "expr"
       }
@@ -71,7 +73,7 @@
     }
   },
   "props": {
-    "address": "192.168.1.122",
+    "address": "192.168.1.147",
     "appBar": {
       "togglePosition": "hidden"
     },

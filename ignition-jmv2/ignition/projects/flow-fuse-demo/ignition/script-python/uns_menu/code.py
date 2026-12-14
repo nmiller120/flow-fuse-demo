@@ -101,12 +101,19 @@ def build_items(factory_path="[Enterprise]Factory", target_builder=None,
 #                                              factory_path), sites,
 #                  "material/home")]
 	
-	ret = [_item("Home", target_builder("enterprise", None, None,
-                                              factory_path), [],
-                  "material/home")]
-    for elem in sites:
-    	ret.append(elem)
-	return ret
+#	ret = [_item("Home", target_builder("enterprise", None, None,
+#                                              factory_path), [],
+#                  "material/home")]
+#    for elem in sites:
+#    	ret.append(elem)
+#	return ret
+    home = _item(
+        "Home",
+        target_builder("enterprise", None, None, factory_path),
+        [],
+        "material/home"
+    )
+    return [home] + sites
 
 
 def navigate_branch(component, event, navigate_fn=None):
