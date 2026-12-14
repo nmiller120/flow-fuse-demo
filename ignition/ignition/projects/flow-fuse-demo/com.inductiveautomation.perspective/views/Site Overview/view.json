@@ -1,6 +1,6 @@
 {
   "custom": {
-    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis"
+    "tagpath": "[Enterprise]Factory/Indianapolis"
   },
   "params": {
     "site": "Indianapolis"
@@ -62,6 +62,8 @@
           "elementStyle": {
             "backgroundColor": "--neutral-20",
             "borderRadius": "10px",
+            "boxShadow": "0px 8px 24px rgba(0, 0, 0, 0.5)",
+            "classes": "SelectableCard",
             "height": "300px",
             "margin": "10px"
           },
@@ -79,7 +81,10 @@
     },
     "props": {
       "direction": "column",
-      "justify": "center"
+      "justify": "center",
+      "style": {
+        "backgroundImage": "linear-gradient(135deg, #31363b 0%, #22272a 50%, #14191b 100%)"
+      }
     },
     "type": "ia.container.flex"
   }

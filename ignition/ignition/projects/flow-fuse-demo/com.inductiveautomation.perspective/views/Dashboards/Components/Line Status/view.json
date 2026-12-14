@@ -1,38 +1,23 @@
 {
   "custom": {
     "tags": {
-      "Consumptions": {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMW2B5H",
-        "Quantity": 5,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:26:23.549Z",
-        "TransactionId": "6df508619a060d92-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMW2B5H"
-      },
-      "FinishedGoods": {
-        "Bin": "OUT-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "FG-AMXMW2B5H",
-        "Quantity": 25,
-        "Site": "Indianapolis",
-        "StockCode": "AS-310",
-        "StockCodeDescription": "Mount assembly",
-        "Timestamp": "2026-12-14T06:26:23.549Z",
-        "TransactionId": "6df508619a060d92-FinishedGoodReceipt",
-        "TransactionType": "FinishedGoodReceipt",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMW2B5H"
+      "Consumptions": null,
+      "Finished Goods": null,
+      "OEE": {
+        "Availability": 99.35279,
+        "Count": 6,
+        "Downtime": 6,
+        "OEE": 100.5,
+        "Performance": 100.5,
+        "Quality": 100.5,
+        "Rate": 99.35279,
+        "Scrap": 6,
+        "Status": 1
       }
     }
   },
   "params": {
-    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/ASM-01"
+    "tagpath": "[Enterprise]Factory/Indianapolis/Line_1"
   },
   "propConfig": {
     "custom.tags": {
@@ -49,19 +34,6 @@
       },
       "persistent": true
     },
-    "custom.tags.OEE": {
-      "binding": {
-        "config": {
-          "fallbackDelay": 2.5,
-          "mode": "indirect",
-          "references": {
-            "tagpath": "{view.params.tagpath}"
-          },
-          "tagPath": "{tagpath}/OEE.jsonValues"
-        },
-        "type": "tag"
-      }
-    },
     "params.tagpath": {
       "paramDirection": "input",
       "persistent": true
@@ -70,7 +42,7 @@
   "props": {
     "defaultSize": {
       "height": 277,
-      "width": 1156
+      "width": 504
     }
   },
   "root": {
@@ -87,6 +59,7 @@
                   "config": {
                     "expression": "{view.params.tagpath}"
                   },
+                  "overlayOptOut": true,
                   "transforms": [
                     {
                       "code": "\treturn \"{site} - {line}\".format(site \u003d value.rsplit(\"/\", 2)[-2], line \u003d value.rsplit(\"/\", 1)[-1])",
@@ -112,9 +85,10 @@
               "props.text": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.tags.OEE.Status}\u003d1, \"Running\", \"Faulted\")"
+                    "path": "parent.custom.status.label"
                   },
-                  "type": "expr"
+                  "overlayOptOut": true,
+                  "type": "property"
                 }
               }
             },
@@ -134,11 +108,30 @@
           "shrink": 0
         },
         "propConfig": {
+          "custom.status": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "StatusMap": "{session.custom.StatusMap}",
+                  "value": "{view.custom.tags.OEE.Status}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\treturn status_map.getStatusMap(value[\"StatusMap\"], value[\"value\"])",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
           "props.style.backgroundColor": {
             "binding": {
               "config": {
-                "expression": "if({view.custom.tags.OEE.Status}\u003d1, \"green\", \"red\")"
+                "expression": "{this.custom.status.color}"
               },
+              "overlayOptOut": true,
               "type": "expr"
             }
           }
@@ -165,6 +158,8 @@
                       "name": "EmbeddedView"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
@@ -198,6 +193,8 @@
                       "name": "EmbeddedView_0"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
@@ -231,6 +228,8 @@
                       "name": "EmbeddedView_1"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
@@ -267,9 +266,7 @@
                   "alignItems": "center",
                   "justify": "center",
                   "style": {
-                    "overflow": "hidden",
-                    "paddingLeft": "32px",
-                    "paddingRight": "32px"
+                    "overflow": "hidden"
                   }
                 },
                 "type": "ia.container.flex"
@@ -281,6 +278,8 @@
                       "name": "EmbeddedView"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
@@ -304,7 +303,7 @@
                       },
                       "path": "Dashboards/Components/Indicator",
                       "style": {
-                        "padding": "10px"
+                        "padding": "12px"
                       }
                     },
                     "type": "ia.display.view"
@@ -314,13 +313,15 @@
                       "name": "EmbeddedView_0"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
                       "props.params.inputParams.value": {
                         "binding": {
                           "config": {
-                            "path": "view.custom.tags.OEE.Availability"
+                            "path": "view.custom.tags.OEE.Performance"
                           },
                           "overlayOptOut": true,
                           "type": "property"
@@ -337,7 +338,7 @@
                       },
                       "path": "Dashboards/Components/Indicator",
                       "style": {
-                        "padding": "10px"
+                        "padding": "12px"
                       }
                     },
                     "type": "ia.display.view"
@@ -347,13 +348,15 @@
                       "name": "EmbeddedView_1"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
                       "props.params.inputParams.value": {
                         "binding": {
                           "config": {
-                            "path": "view.custom.tags.OEE.Availability"
+                            "path": "view.custom.tags.OEE.Quality"
                           },
                           "overlayOptOut": true,
                           "type": "property"
@@ -370,7 +373,7 @@
                       },
                       "path": "Dashboards/Components/Indicator",
                       "style": {
-                        "padding": "10px"
+                        "padding": "12px"
                       }
                     },
                     "type": "ia.display.view"
@@ -380,13 +383,15 @@
                       "name": "EmbeddedView_2"
                     },
                     "position": {
+                      "basis": "100px",
+                      "grow": 1,
                       "shrink": 0
                     },
                     "propConfig": {
                       "props.params.inputParams.value": {
                         "binding": {
                           "config": {
-                            "path": "view.custom.tags.OEE.Availability"
+                            "path": "view.custom.tags.OEE.OEE"
                           },
                           "overlayOptOut": true,
                           "type": "property"
@@ -403,7 +408,8 @@
                       },
                       "path": "Dashboards/Components/Indicator",
                       "style": {
-                        "padding": "10px"
+                        "overflow": "visible",
+                        "padding": "12px"
                       }
                     },
                     "type": "ia.display.view"
@@ -414,11 +420,9 @@
                 },
                 "props": {
                   "alignItems": "center",
-                  "justify": "center",
+                  "justify": "space-between",
                   "style": {
-                    "overflow": "hidden",
-                    "paddingLeft": "32px",
-                    "paddingRight": "32px"
+                    "overflow": "hidden"
                   }
                 },
                 "type": "ia.container.flex"
@@ -428,8 +432,8 @@
               "name": "FlexContainer"
             },
             "props": {
-              "justify": "center",
-              "wrap": "wrap"
+              "direction": "column",
+              "justify": "center"
             },
             "type": "ia.container.flex"
           }

@@ -24,11 +24,11 @@
       "authenticationType": "USERNAME",
       "password": {
         "data": {
-          "ciphertext": "IoiBbrOrIl-oFA",
-          "encrypted_key": "F8_-XeruEyaHuXTB9WclA4AmBaeARGJgS5UQggiicXSWeH0pe20j6Q",
-          "iv": "VS7RtM-SuwfMGOGF",
-          "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk0NjcyNjM0LCJ6aXAiOiJERUYifQ",
-          "tag": "W4OvURV7WcO8NP-QHp8iFg"
+          "ciphertext": "NZSUH49kwxRdQw",
+          "encrypted_key": "62UD4p9e2ht_JnAoufnlC5Uqt9nYayppaJfG1WOKjdWxhjJUgRYVjw",
+          "iv": "QYoK5NyxCnTI5YUp",
+          "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3MjU3NzA5LCJ6aXAiOiJERUYifQ",
+          "tag": "AflX5gPqyYRNHWeKZql9HA"
         },
         "type": "Embedded"
       },
@@ -59,11 +59,11 @@
       "keyStoreAlias": "client",
       "keyStoreAliasPassword": {
         "data": {
-          "ciphertext": "Vz3tGEPDMH-jGQ",
-          "encrypted_key": "06otbm5oLlGt4mbPKjauFK26GC6hQXx-m6t5wcfdSUwHfusqWUC0UQ",
-          "iv": "PGbIQncaMtamdMpv",
-          "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk0NjcyNjM0LCJ6aXAiOiJERUYifQ",
-          "tag": "4wtE0xY3CKEUTEk2C245hA"
+          "ciphertext": "DCrscZ532jxmJg",
+          "encrypted_key": "rGdFGiox78xLIuWBBZgb0vNEfWuEdLrzGXXW50XxlB3j97dOl3TtHA",
+          "iv": "AGT2kAKyD0Ula9W2",
+          "protected": "eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIiwiaWF0IjoxNzk3MjU3NzA5LCJ6aXAiOiJERUYifQ",
+          "tag": "xmeEbVaetP33o6jH3Xcu8Q"
         },
         "type": "Embedded"
       }

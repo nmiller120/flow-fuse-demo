@@ -1,5 +1,9 @@
 {
-  "custom": {},
+  "custom": {
+    "empty": "#697077",
+    "fault": "#c64e49",
+    "running": "#3e9a6b"
+  },
   "params": {
     "timeLoss": {
       "downtimeMinutes": 15,
@@ -10,6 +14,51 @@
     }
   },
   "propConfig": {
+    "custom.empty": {
+      "binding": {
+        "config": {
+          "path": "session.custom.StatusMap"
+        },
+        "transforms": [
+          {
+            "code": "\tfor elem in value:\n\t\tif elem[\"value\"] \u003d\u003d 0:\n\t\t\treturn elem[\"color\"]\n\treturn None",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.fault": {
+      "binding": {
+        "config": {
+          "path": "session.custom.StatusMap"
+        },
+        "transforms": [
+          {
+            "code": "\tfor elem in value:\n\t\tif elem[\"value\"] \u003d\u003d 2:\n\t\t\treturn elem[\"color\"]\n\treturn None",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.running": {
+      "binding": {
+        "config": {
+          "path": "session.custom.StatusMap"
+        },
+        "transforms": [
+          {
+            "code": "\tfor elem in value:\n\t\tif elem[\"value\"] \u003d\u003d 1:\n\t\t\treturn elem[\"color\"]\n\treturn None",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
     "params.timeLoss": {
       "paramDirection": "input",
       "persistent": true
@@ -24,52 +73,65 @@
   "root": {
     "children": [
       {
+        "children": [
+          {
+            "meta": {
+              "name": "Heading"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "fontSize": "20px"
+              },
+              "text": "Equipment Productive Time"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Oee"
+            },
+            "position": {
+              "basis": "28px",
+              "grow": 1,
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "if(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) \u003e 0, numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}) * 100 / ({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \"% OEE (\" + numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}), \"0.##\") + \" of \" + numberFormat(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \" planned min)\", \"OEE unavailable (zero planned minutes)\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "boxSizing": "border-box",
+                "color": "#ABBBC5",
+                "fontFamily": "sans-serif",
+                "fontSize": 15,
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
         "meta": {
-          "name": "Heading"
+          "name": "FlexContainer"
         },
         "position": {
           "basis": "36px",
           "shrink": 0
         },
         "props": {
-          "style": {
-            "boxSizing": "border-box",
-            "color": "#EDF3F6",
-            "fontFamily": "sans-serif",
-            "fontSize": 24,
-            "fontWeight": 600
-          },
-          "text": "OEE time loss"
+          "justify": "space-between"
         },
-        "type": "ia.display.label"
-      },
-      {
-        "meta": {
-          "name": "Oee"
-        },
-        "position": {
-          "basis": "28px",
-          "shrink": 0
-        },
-        "propConfig": {
-          "props.text": {
-            "binding": {
-              "config": {
-                "expression": "if(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) \u003e 0, numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}) * 100 / ({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \"% OEE (\" + numberFormat((((({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}) - {view.params.timeLoss.downtimeMinutes}) - {view.params.timeLoss.rateLossMinutes}) - {view.params.timeLoss.scrapLossMinutes}), \"0.##\") + \" of \" + numberFormat(({view.params.timeLoss.shiftMinutes} - {view.params.timeLoss.excludedMinutes}), \"0.##\") + \" planned min)\", \"OEE unavailable (zero planned minutes)\")"
-              },
-              "type": "expr"
-            }
-          }
-        },
-        "props": {
-          "style": {
-            "boxSizing": "border-box",
-            "color": "#ABBBC5",
-            "fontFamily": "sans-serif",
-            "fontSize": 15
-          }
-        },
-        "type": "ia.display.label"
+        "type": "ia.container.flex"
       },
       {
         "children": [
@@ -118,12 +180,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.running"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#3F9B68",
                     "minWidth": 0
                   }
                 },
@@ -206,12 +276,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.running"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#3F9B68",
                     "minWidth": 0
                   }
                 },
@@ -232,12 +310,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.fault"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#C84846",
                     "minWidth": 0
                   }
                 },
@@ -320,12 +406,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.running"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#3F9B68",
                     "minWidth": 0
                   }
                 },
@@ -346,12 +440,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.fault"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#C84846",
                     "minWidth": 0
                   }
                 },
@@ -434,12 +536,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.running"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#3F9B68",
                     "minWidth": 0
                   }
                 },
@@ -460,12 +570,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.fault"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#C84846",
                     "minWidth": 0
                   }
                 },
@@ -481,7 +599,7 @@
             },
             "props": {
               "style": {
-                "backgroundColor": "#283542",
+                "backgroundColor": "var(--neutral-30)",
                 "borderRadius": 4,
                 "overflow": "hidden"
               }
@@ -548,12 +666,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.running"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#3F9B68",
                     "minWidth": 0
                   }
                 },
@@ -574,12 +700,20 @@
                       },
                       "type": "expr"
                     }
+                  },
+                  "props.style.backgroundColor": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.fault"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
                   }
                 },
                 "props": {
                   "direction": "column",
                   "style": {
-                    "backgroundColor": "#C84846",
                     "minWidth": 0
                   }
                 },
@@ -595,7 +729,7 @@
             },
             "props": {
               "style": {
-                "backgroundColor": "#283542",
+                "backgroundColor": "var(--neutral-30)",
                 "borderRadius": 4,
                 "overflow": "hidden"
               }
@@ -621,6 +755,7 @@
     },
     "props": {
       "direction": "column",
+      "justify": "center",
       "style": {
         "boxSizing": "border-box",
         "padding": "16px 20px"

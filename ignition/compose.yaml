@@ -1,12 +1,12 @@
 name: ignition-dev
 services:
-  mosquitto:
-    restart: unless-stopped
-    image: eclipse-mosquitto:2
-    ports:
-      - "192.168.1.156:${MQTT_PORT:-1883}:1883"
-    volumes:
-      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+#  mosquitto:
+#    restart: unless-stopped
+#    image: eclipse-mosquitto:2
+#    ports:
+#      - "192.168.1.156:${MQTT_PORT:-1883}:1883"
+#    volumes:
+#      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     ports:

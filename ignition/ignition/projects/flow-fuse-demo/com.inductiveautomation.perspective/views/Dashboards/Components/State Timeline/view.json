@@ -24,7 +24,7 @@
                   "style": {
                     "fontSize": "20px"
                   },
-                  "text": "Production Line"
+                  "text": "Equipment State Timeline"
                 },
                 "type": "ia.display.label"
               },
@@ -34,6 +34,16 @@
                 },
                 "position": {
                   "grow": 1
+                },
+                "propConfig": {
+                  "props.params.definitions": {
+                    "binding": {
+                      "config": {
+                        "path": "session.custom.StatusMap"
+                      },
+                      "type": "property"
+                    }
+                  }
                 },
                 "props": {
                   "params": {
@@ -107,23 +117,6 @@
                       "spaceBetween": false,
                       "textStyle": {}
                     },
-                    "definitions": [
-                      {
-                        "color": "var(--neutral-50)",
-                        "label": "Off",
-                        "value": 0
-                      },
-                      {
-                        "color": "var(--indicator)",
-                        "label": "Running",
-                        "value": 1
-                      },
-                      {
-                        "color": "var(--error)",
-                        "label": "Run Fault",
-                        "value": 2
-                      }
-                    ],
                     "fallbackColor": "var(--neutral-80)",
                     "historicalMode": {
                       "enabled": true,
@@ -178,36 +171,37 @@
               "basis": "150px",
               "shrink": 0
             },
-            "props": {
-              "colors": [
-                "#3366CC",
-                "#EC4B3D",
-                "#4FC86C",
-                "#00A9C6",
-                "#E69300"
-              ],
-              "data": [
-                {
-                  "count": 36,
-                  "flavor": "Pumpkin"
-                },
-                {
-                  "count": 17,
-                  "flavor": "Pecan"
-                },
-                {
-                  "count": 14,
-                  "flavor": "Apple"
-                },
-                {
-                  "count": 10,
-                  "flavor": "Sweet Potato"
-                },
-                {
-                  "count": 9,
-                  "flavor": "Chocolate"
+            "propConfig": {
+              "props.colors": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.StatusMap"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tret \u003d []\n\tfor elem in value:\n\t\tret.append(elem[\"color\"])\n\treturn ret",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
                 }
-              ],
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.StatusMap"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tret \u003d []\n\tfor elem in value:\n\t\tif elem[\"value\"] \u003d\u003d 1:\n\t\t\tcount \u003d 80\n\t\telif elem[\"value\"] \u003d\u003d 2:\n\t\t\tcount \u003d 5\n\t\telse:\n\t\t\tcount \u003d 25\n\t\tret.append({\n\t\t\t\"count\": count,\n\t\t\t\"flavor\": elem[\"label\"]\n\t\t})\n\treturn ret",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
               "showLabels": false,
               "showLegend": false,
               "style": {

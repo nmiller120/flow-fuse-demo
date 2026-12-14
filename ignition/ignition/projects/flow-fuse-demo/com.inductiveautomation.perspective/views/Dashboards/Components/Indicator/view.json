@@ -76,7 +76,7 @@
       "direction": "column",
       "justify": "center",
       "style": {
-        "overflow": "hidden"
+        "overflow": "visible"
       }
     },
     "type": "ia.container.flex"

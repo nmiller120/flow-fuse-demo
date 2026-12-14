@@ -1,6 +1,23 @@
 {
   "custom": {
-    "BrowseRoot": "[MQTT Engine]UNS/Factory"
+    "BrowseRoot": "[Enterprise]Factory",
+    "StatusMap": [
+      {
+        "color": "#c64e49",
+        "label": "Run Fault",
+        "value": 2
+      },
+      {
+        "color": "#3e9a6b",
+        "label": "Running",
+        "value": 1
+      },
+      {
+        "color": "#697077",
+        "label": "Off",
+        "value": 0
+      }
+    ]
   },
   "propConfig": {
     "custom.NavTree": {
@@ -73,7 +90,7 @@
     }
   },
   "props": {
-    "address": "192.168.1.147",
+    "address": "172.18.0.1",
     "appBar": {
       "togglePosition": "hidden"
     },

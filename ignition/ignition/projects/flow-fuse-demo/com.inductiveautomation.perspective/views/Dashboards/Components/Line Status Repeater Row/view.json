@@ -1,21 +1,45 @@
 {
   "custom": {
+    "status": {
+      "color": "#3e9a6b",
+      "label": "Running",
+      "value": 1
+    },
     "tags": {
-      "Availability": 88.52,
-      "Count": 6009,
-      "Downtime": 1624,
-      "OEE": 42.47,
-      "Performance": 49.87,
-      "Quality": 96.21,
-      "Rate": 45,
-      "Scrap": 237,
+      "Availability": 99.91026,
+      "Count": 6,
+      "Downtime": 6,
+      "OEE": 100.5,
+      "Performance": 100.5,
+      "Quality": 100.5,
+      "Rate": 99.91026,
+      "Scrap": 6,
       "Status": 1
     }
   },
   "params": {
-    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/ASM-01"
+    "tagpath": "[Enterprise]Factory/Indianapolis/Line_1"
   },
   "propConfig": {
+    "custom.status": {
+      "binding": {
+        "config": {
+          "struct": {
+            "StatusMap": "{session.custom.StatusMap}",
+            "value": "{view.custom.tags.Status}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\n\treturn status_map.getStatusMap(value[\"StatusMap\"], value[\"value\"])",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
     "custom.tags": {
       "binding": {
         "config": {
@@ -83,7 +107,7 @@
               "props.color": {
                 "binding": {
                   "config": {
-                    "expression": "if({view.custom.tags.Status}\u003d1, \"green\", \"red\")"
+                    "expression": "{view.custom.status.color}"
                   },
                   "type": "expr"
                 }

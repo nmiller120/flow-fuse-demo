@@ -1,0 +1,16 @@
+{
+  "base": {
+    "animation": {
+      "duration": "0.5s",
+      "iterationCount": "1",
+      "keyframes": {
+        "0%": {
+          "opacity": "0"
+        },
+        "100%": {
+          "opacity": "1"
+        }
+      }
+    }
+  }
+}

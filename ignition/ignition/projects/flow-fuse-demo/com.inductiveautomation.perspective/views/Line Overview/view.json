@@ -1,6 +1,6 @@
 {
   "custom": {
-    "tagpath": "[MQTT Engine]UNS/Factory/Indianapolis/Line_1"
+    "tagpath": "[Enterprise]Factory/Indianapolis/Line_1"
   },
   "params": {
     "line": "Line_1",

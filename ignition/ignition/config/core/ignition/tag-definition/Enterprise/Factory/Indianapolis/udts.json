@@ -1,7 +1,88 @@
 [
   {
-    "name": "New Instance",
+    "name": "Line_1",
     "tagType": "UdtInstance",
-    "typeId": "Line"
+    "typeId": "Line",
+    "tags": [
+      {
+        "name": "OEE",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Availability",
+            "tagType": "AtomicTag",
+            "value": 44.0
+          },
+          {
+            "name": "Count",
+            "tagType": "AtomicTag",
+            "value": 33
+          },
+          {
+            "name": "Downtime",
+            "tagType": "AtomicTag",
+            "value": 33
+          },
+          {
+            "name": "OEE",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "Performance",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          },
+          {
+            "name": "Quality",
+            "tagType": "AtomicTag",
+            "valueSource": "memory"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Line_2",
+    "tagType": "UdtInstance",
+    "typeId": "Line",
+    "tags": [
+      {
+        "name": "OEE",
+        "tagType": "Folder",
+        "tags": [
+          {
+            "name": "Availability",
+            "tagType": "AtomicTag",
+            "value": 44.0
+          },
+          {
+            "name": "Count",
+            "tagType": "AtomicTag",
+            "value": 33
+          },
+          {
+            "name": "Downtime",
+            "tagType": "AtomicTag",
+            "value": 33
+          },
+          {
+            "name": "OEE",
+            "tagType": "AtomicTag",
+            "value": 55.0
+          },
+          {
+            "name": "Performance",
+            "tagType": "AtomicTag",
+            "value": 44.0
+          },
+          {
+            "name": "Quality",
+            "tagType": "AtomicTag",
+            "value": 66.0
+          }
+        ]
+      }
+    ]
   }
 ]

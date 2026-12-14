@@ -1,91 +1,7 @@
 {
   "custom": {
-    "data": {
-      "Bin": "IN-ASM-01",
-      "Line": "ASM-01",
-      "Lot": "IN-AMXMVTB2O",
-      "Quantity": 7,
-      "Site": "Indianapolis",
-      "StockCode": "WL-210",
-      "StockCodeDescription": "Welded bracket",
-      "Timestamp": "2026-12-14T06:19:08.545Z",
-      "TransactionId": "471ed6361c23e420-Consumption",
-      "TransactionType": "Consumption",
-      "UOM": "EA",
-      "WorkOrder": "WO-AMXMVTB2O"
-    },
-    "log": [
-      {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMVCL7Q",
-        "Quantity": 5,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:05:38.534Z",
-        "TransactionId": "2c1d63840d0141f1-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMVCL7Q"
-      },
-      {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMVCL7Q",
-        "Quantity": 7,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:05:53.535Z",
-        "TransactionId": "608ad00380cc7bed-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMVCL7Q"
-      },
-      {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMVCL7Q",
-        "Quantity": 7,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:06:08.535Z",
-        "TransactionId": "97b888cea3c3939c-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMVCL7Q"
-      },
-      {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMVCL7Q",
-        "Quantity": 5,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:06:23.535Z",
-        "TransactionId": "df9f1366ff570cf0-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMVCL7Q"
-      },
-      {
-        "Bin": "IN-ASM-01",
-        "Line": "ASM-01",
-        "Lot": "IN-AMXMVTB2O",
-        "Quantity": 7,
-        "Site": "Indianapolis",
-        "StockCode": "WL-210",
-        "StockCodeDescription": "Welded bracket",
-        "Timestamp": "2026-12-14T06:19:08.545Z",
-        "TransactionId": "471ed6361c23e420-Consumption",
-        "TransactionType": "Consumption",
-        "UOM": "EA",
-        "WorkOrder": "WO-AMXMVTB2O"
-      }
-    ],
+    "data": null,
+    "log": [],
     "url": "/"
   },
   "params": {
@@ -106,7 +22,7 @@
       },
       "onChange": {
         "enabled": null,
-        "script": "\t\n\twhile len(self.custom.log) \u003e\u003d 5:\n\t\tself.custom.log.pop(-1)\n\tself.custom.log.append(currentValue.value)\n"
+        "script": "\t\n\twhile len(self.custom.log) \u003e\u003d 5:\n\t\tself.custom.log.pop(-1)\n\tif currentValue.value is not None:\n\t\tself.custom.log.append(currentValue.value)\n"
       },
       "persistent": true
     },

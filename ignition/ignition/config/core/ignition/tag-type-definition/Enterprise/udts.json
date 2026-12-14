@@ -25,66 +25,82 @@
             "dataType": "Float4",
             "defaultValue": null,
             "name": "Availability",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Realistic/Realistic0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "name": "Count",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Ramp/Ramp0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "defaultValue": null,
             "name": "Downtime",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Ramp/Ramp0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "dataType": "Float4",
             "defaultValue": null,
             "name": "OEE",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Realistic/Realistic0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "dataType": "Float4",
             "defaultValue": null,
             "name": "Performance",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Realistic/Realistic0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "dataType": "Float4",
             "name": "Quality",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Realistic/Realistic0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "dataType": "Float4",
             "defaultValue": null,
             "name": "Rate",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Realistic/Realistic0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
             "name": "Scrap",
+            "opcItemPath": "ns\u003d1;s\u003d[simulator]Ramp/Ramp0",
+            "opcServer": "Ignition OPC UA Server",
             "tagType": "AtomicTag",
             "value": null,
-            "valueSource": "memory"
+            "valueSource": "opc"
           },
           {
-            "dataType": "Float4",
+            "dataType": "Int4",
             "defaultValue": null,
             "name": "Status",
             "tagType": "AtomicTag",
-            "value": null,
+            "value": 1,
             "valueSource": "memory"
           }
         ]

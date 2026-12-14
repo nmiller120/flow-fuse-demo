@@ -60,9 +60,9 @@
         "modal": false,
         "resizable": false,
         "show": "visible",
-        "size": 40,
+        "size": 100,
         "viewParams": {},
-        "viewPath": "Docks/Header"
+        "viewPath": "Docks/Branded Header"
       }
     ]
   }

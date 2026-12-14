@@ -1,0 +1,21 @@
+{
+  "scope": "A",
+  "description": "",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "flowfuse_text.svg"
+  ],
+  "attributes": {
+    "width": 264,
+    "format": "SVG",
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-12-14T16:13:30Z"
+    },
+    "size": 7750,
+    "lastModificationSignature": "65fc8e9b78c3d97ab973a7d3bb917e480828b0208d9d5e23efeb2dede88bf05f",
+    "height": 43
+  }
+}
